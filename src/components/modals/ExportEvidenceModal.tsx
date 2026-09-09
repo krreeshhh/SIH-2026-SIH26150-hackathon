@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Download, ShieldCheck, CheckCircle2, Lock, FileText, Archive, Check } from 'lucide-react';
+import { X, Download, CheckCircle2, Archive } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { sound } from '../../utils/sound';
 
@@ -19,7 +19,7 @@ export const ExportEvidenceModal: React.FC = () => {
       setIsExporting(false);
       setExportComplete(true);
       sound.playVerified();
-    }, 1200);
+    }, 1000);
   };
 
   const handleClose = () => {
@@ -29,76 +29,76 @@ export const ExportEvidenceModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="mac-panel-elevated w-full max-w-lg rounded-xl border border-[#2D3A50] shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white w-full max-w-md rounded-xl border border-[#CBD5E1] shadow-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="h-12 border-b border-[#232C3D] bg-[#121620] px-4 flex items-center justify-between">
+        <div className="h-11 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Archive className="w-4 h-4 text-[#0A84FF]" />
-            <h3 className="text-xs font-bold text-white font-mono uppercase">
-              Export Forensic Evidence Package
+            <Archive className="w-4 h-4 text-[#0071E3]" />
+            <h3 className="text-xs font-bold text-[#0F172A] font-mono uppercase">
+              Export Evidence Package
             </h3>
           </div>
-          <button onClick={handleClose} className="p-1 rounded-md hover:bg-white/10 text-[#8E9AA8]">
+          <button onClick={handleClose} className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-4 text-xs font-sans">
+        <div className="p-5 space-y-3.5 text-xs font-sans">
           {exportComplete ? (
-            <div className="text-center py-6 space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#12241A] text-[#30D158] border border-[#30D158]/50 flex items-center justify-center mx-auto shadow-mac-green-glow">
-                <CheckCircle2 className="w-6 h-6" />
+            <div className="text-center py-5 space-y-2.5">
+              <div className="w-10 h-10 rounded-full bg-[#DCFCE7] text-[#16A34A] border border-[#86EFAC] flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-white">Forensic Evidence Package Exported</h4>
-              <p className="text-[#A2B0C0] text-xs max-w-sm mx-auto">
-                Court-sealed container <strong className="text-[#64D2FF]">EVD-DVR-2026-042-SEALED.AFF4</strong> generated with digital signature attestation.
+              <h4 className="text-sm font-bold text-[#0F172A]">Package Exported Successfully</h4>
+              <p className="text-[#64748B] text-xs max-w-xs mx-auto">
+                Sealed bundle <strong className="text-[#0071E3]">EVD-DVR-2026-042-SEALED.AFF4</strong> generated with digital signature attestation.
               </p>
             </div>
           ) : (
             <>
-              <p className="text-[#A2B0C0] leading-relaxed">
-                Select the target container format for export. All packages include cryptographic hash attestations, chain of custody logs, and Section 63 BSA legal certificate data.
+              <p className="text-[#475569] leading-relaxed">
+                Select the target container format. Includes cryptographic hash attestations, chain of custody logs, and Section 63 BSA legal certificate.
               </p>
 
-              <div className="space-y-2">
-                <label className="text-[#8E9AA8] font-mono text-[10px] uppercase block">Format Selection</label>
+              <div className="space-y-1.5">
+                <label className="text-[#64748B] font-mono text-[10px] uppercase block">Format</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => setSelectedFormat('bundle')}
-                    className={`p-3 rounded-lg border text-left transition-all ${
+                    className={`p-2.5 rounded-lg border text-left transition-all ${
                       selectedFormat === 'bundle'
-                        ? 'bg-[#182333] border-[#0A84FF] text-white shadow-mac-glow font-bold'
-                        : 'bg-[#141923] border-[#232C3D] text-[#A2B0C0]'
+                        ? 'bg-[#EBF5FF] border-[#0071E3] text-[#0071E3] font-bold shadow-xs'
+                        : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'
                     }`}
                   >
                     <div className="font-mono text-xs">Court Bundle (.ZIP)</div>
-                    <div className="text-[10px] text-[#8E9AA8] font-normal">PDF + Hashes + Clips</div>
+                    <div className="text-[10px] text-[#64748B] font-normal">PDF + Hashes + Clips</div>
                   </button>
 
                   <button
                     onClick={() => setSelectedFormat('e01')}
-                    className={`p-3 rounded-lg border text-left transition-all ${
+                    className={`p-2.5 rounded-lg border text-left transition-all ${
                       selectedFormat === 'e01'
-                        ? 'bg-[#182333] border-[#0A84FF] text-white shadow-mac-glow font-bold'
-                        : 'bg-[#141923] border-[#232C3D] text-[#A2B0C0]'
+                        ? 'bg-[#EBF5FF] border-[#0071E3] text-[#0071E3] font-bold shadow-xs'
+                        : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'
                     }`}
                   >
                     <div className="font-mono text-xs">Expert Witness (.E01)</div>
-                    <div className="text-[10px] text-[#8E9AA8] font-normal">Bitstream with CRC32</div>
+                    <div className="text-[10px] text-[#64748B] font-normal">Bitstream Container</div>
                   </button>
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#0F131C] border border-[#232C3D] space-y-1.5 font-mono text-[11px]">
+              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1 font-mono text-[10px]">
                 <div className="flex justify-between">
-                  <span className="text-[#8E9AA8]">Case Identifier:</span>
-                  <span className="text-white">{caseDetails.caseId}</span>
+                  <span className="text-[#64748B]">Case ID:</span>
+                  <span className="text-[#0F172A] font-semibold">{caseDetails.caseId}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#8E9AA8]">Root Hash (SHA-256):</span>
-                  <span className="text-[#30D158]">{caseDetails.sha256Hash.substring(0, 16)}...</span>
+                  <span className="text-[#64748B]">SHA-256:</span>
+                  <span className="text-[#16A34A]">{caseDetails.sha256Hash.substring(0, 16)}...</span>
                 </div>
               </div>
             </>
@@ -106,11 +106,11 @@ export const ExportEvidenceModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="h-12 border-t border-[#232C3D] bg-[#121620] px-4 flex items-center justify-end gap-2">
+        <div className="h-11 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 flex items-center justify-end gap-2">
           {exportComplete ? (
             <button
               onClick={handleClose}
-              className="px-4 py-1.5 rounded-lg bg-[#30D158] text-black font-semibold text-xs transition-colors"
+              className="px-3.5 py-1 rounded bg-[#16A34A] text-white font-semibold text-xs"
             >
               Done
             </button>
@@ -118,17 +118,17 @@ export const ExportEvidenceModal: React.FC = () => {
             <>
               <button
                 onClick={handleClose}
-                className="px-3 py-1.5 rounded-lg hover:bg-[#1C2330] text-[#8E9AA8] text-xs font-medium"
+                className="px-3 py-1 rounded hover:bg-[#E2E8F0] text-[#64748B] text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 onClick={handleExport}
                 disabled={isExporting}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#0066CC] hover:from-[#1E8FFF] text-white font-semibold text-xs shadow-mac-bevel transition-all"
+                className="flex items-center gap-1 px-3.5 py-1 rounded bg-[#0071E3] hover:bg-[#0066CC] text-white font-semibold text-xs transition-all shadow-xs"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>{isExporting ? 'Generating Sealed Bundle...' : 'Export Sealed Package'}</span>
+                <span>{isExporting ? 'Exporting...' : 'Export Package'}</span>
               </button>
             </>
           )}

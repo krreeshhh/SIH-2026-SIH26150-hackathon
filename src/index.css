@@ -4,134 +4,111 @@
 
 @layer base {
   :root {
-    --bg-main: #0B0D11;
-    --surface-main: #12161F;
-    --surface-light: #1A212D;
-    --surface-border: #232C3D;
-    --titanium: #2A3444;
-    --accent-blue: #0A84FF;
-    --forensic-green: #30D158;
-    --forensic-amber: #FF9F0A;
-    --forensic-red: #FF453A;
+    --bg-main: #F8FAFC;
+    --surface-main: #FFFFFF;
+    --surface-light: #F1F5F9;
+    --surface-border: #E2E8F0;
+    --accent-blue: #0071E3;
+    --forensic-green: #16A34A;
+    --forensic-amber: #D97706;
+    --forensic-red: #DC2626;
   }
 
   body {
-    background-color: #0A0D14;
-    color: #E2E8F0;
+    background-color: #F8FAFC;
+    color: #0F172A;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     overflow: hidden;
   }
 
-  /* Custom Apple-like sleek scrollbars */
+  /* Minimalist light scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(18, 22, 31, 0.6);
+    background: #F8FAFC;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: #CBD5E1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: #94A3B8;
   }
 }
 
-/* Subtle Apple Glass & Skeuomorphic Titanium classes */
+/* Minimalist Apple Light Panels */
 .mac-window {
-  background: linear-gradient(180deg, rgba(26, 33, 45, 0.85) 0%, rgba(14, 18, 25, 0.95) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
 }
 
 .mac-panel {
-  background: linear-gradient(180deg, #161B24 0%, #11151D 100%);
-  border: 1px solid #232C3D;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.4);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .mac-panel-subtle {
-  background: rgba(18, 22, 31, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
 }
 
 .mac-panel-elevated {
-  background: linear-gradient(180deg, #1C2330 0%, #141923 100%);
-  border: 1px solid #2D384C;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .mac-button {
-  background: linear-gradient(180deg, #242D3C 0%, #1A212E 100%);
-  border: 1px solid #334055;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.12s ease;
 }
 .mac-button:hover {
-  background: linear-gradient(180deg, #2C374A 0%, #202939 100%);
-  border-color: #40516B;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
 }
 .mac-button:active {
-  background: linear-gradient(180deg, #181E29 0%, #131821 100%);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  background: #F1F5F9;
   transform: translateY(1px);
 }
 
 .mac-button-primary {
-  background: linear-gradient(180deg, #0A84FF 0%, #0066CC 100%);
-  border: 1px solid #389BFF;
-  box-shadow: 0 2px 8px rgba(10, 132, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: all 0.15s ease;
+  background: #0071E3;
+  border: 1px solid #0071E3;
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25);
+  transition: all 0.12s ease;
 }
 .mac-button-primary:hover {
-  background: linear-gradient(180deg, #1E8FFF 0%, #0071E3 100%);
-  border-color: #5BA8FF;
-  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.mac-button-green {
-  background: linear-gradient(180deg, #30D158 0%, #249D42 100%);
-  border: 1px solid #45DE6B;
-  box-shadow: 0 2px 8px rgba(48, 209, 88, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: #0066CC;
+  border-color: #0066CC;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
 }
 
 .mac-tag {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
   font-family: "SF Mono", "JetBrains Mono", monospace;
 }
 
 .cctv-scanlines {
   background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.35) 50%
-  ), linear-gradient(
-    90deg,
-    rgba(255, 0, 0, 0.03),
-    rgba(0, 255, 0, 0.01),
-    rgba(0, 0, 255, 0.03)
+    rgba(255, 255, 255, 0) 50%, 
+    rgba(0, 0, 0, 0.15) 50%
   );
-  background-size: 100% 3px, 6px 100%;
+  background-size: 100% 3px;
 }
 
-.cctv-hud-text {
-  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
-  text-shadow: 0 0 4px rgba(0, 255, 100, 0.8), 0 0 1px #000;
-}
-
-.cctv-timestamp-text {
-  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
-  text-shadow: 0 1px 2px #000, 0 0 8px rgba(0, 0, 0, 0.9);
-}
-
-/* Monospace data grid styling */
 .forensic-hex-grid {
   font-family: "SF Mono", "JetBrains Mono", monospace;
   line-height: 1.45;

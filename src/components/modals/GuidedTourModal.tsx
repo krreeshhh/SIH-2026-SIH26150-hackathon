@@ -4,15 +4,12 @@ import {
   Sparkles,
   ArrowRight,
   ArrowLeft,
-  CheckCircle2,
   Cpu,
   HardDriveDownload,
   FileSearch,
   Video,
   GitMerge,
-  FileCheck,
-  ShieldCheck,
-  Play
+  FileCheck
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { ScreenTab } from '../../types/forensics';
@@ -26,52 +23,52 @@ export const GuidedTourModal: React.FC = () => {
 
   const tourSteps = [
     {
-      title: 'The Core Innovation: Universal Multi-Vendor Forensics',
-      subtitle: 'One Unified Platform for CCTV/DVR/NVR Evidence',
+      title: 'Universal Multi-Vendor Surveillance Forensics',
+      subtitle: 'One Unified Platform for Multi-Manufacturer Hardware',
       icon: Cpu,
-      iconColor: 'text-[#0A84FF]',
+      iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
       targetTab: 'devices' as ScreenTab,
-      body: 'Surveillance manufacturers (Hikvision, Dahua, CP Plus, Honeywell, Uniview) use proprietary filesystems (HIKFAT, DHFS, CPFS) that regular OS and data recovery tools cannot read. Our Adaptive Format Engine automatically probes vendor header magics, mounts raw block allocation trees, and decodes proprietary surveillance wrappers in real-time.'
+      body: 'Surveillance manufacturers (Hikvision, Dahua, CP Plus, Honeywell, Uniview) use proprietary filesystems (HIKFAT, DHFS, CPFS) that standard OS tools cannot parse. Our Adaptive Format Engine automatically probes vendor headers and mounts raw block allocation trees.'
     },
     {
-      title: 'Read-Only Forensic Acquisition (E01 Standard)',
+      title: 'Read-Only Bitstream Acquisition (E01)',
       subtitle: 'Zero Source Modification & Bit-for-Bit Hash Verification',
       icon: HardDriveDownload,
-      iconColor: 'text-[#30D158]',
+      iconColor: 'text-[#16A34A] bg-[#DCFCE7]',
       targetTab: 'acquisition' as ScreenTab,
-      body: 'Operating through an integrated hardware write-blocker bridge (Tableau T8u), the workstation streams raw sector data into Expert Witness Format (.E01) containers. Pre and post-acquisition SHA-256 hashes are verified automatically to guarantee absolute legal immutability.'
+      body: 'Operating through an integrated hardware write-blocker bridge, the workstation streams raw sector data into Expert Witness Format (.E01) containers with automated pre and post SHA-256 validation.'
     },
     {
-      title: 'Unallocated Space Stream Carving with ML Validation',
-      subtitle: 'Recover Deleted, Overwritten & Unindexed CCTV Footage',
+      title: 'Unallocated Stream Carving with ML Validation',
+      subtitle: 'Recover Deleted & Overwritten CCTV Video Fragments',
       icon: FileSearch,
-      iconColor: 'text-[#FF9F0A]',
+      iconColor: 'text-[#D97706] bg-[#FEF3C7]',
       targetTab: 'recovery' as ScreenTab,
-      body: 'When suspects format or delete DVR recordings, our deep carver scans unallocated 4TB sectors to rebuild H.265/H.264 NALU video slices. In Case DVR-2026-042, 247 deleted stream clips were recovered, with ML neural validation classifying 218 valid video streams (94.2% confidence).'
+      body: 'When suspects format or delete DVR recordings, our deep carver scans unallocated 4TB sectors to rebuild H.265/H.264 video slices. In this case, 247 deleted clips were recovered (94.2% ML confidence score).'
     },
     {
-      title: '4K CCTV Matrix & Investigative AI Vision HUD',
-      subtitle: 'Tactical Playback, Object Tracking & Vehicle ANPR',
+      title: '4K CCTV Matrix & Investigative AI Vision',
+      subtitle: 'Object Tracking, Suspect Re-ID & Vehicle ANPR',
       icon: Video,
-      iconColor: 'text-[#64D2FF]',
+      iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
       targetTab: 'video' as ScreenTab,
-      body: 'Investigate 16 simultaneous camera feeds with digital PTZ zoom, infrared night-vision enhancements, and AI bounding boxes. The system correlates suspects, facial vectors, and vehicle license plates (MH-02-CB-8841) across footage.'
+      body: 'Investigate 16 simultaneous camera feeds with digital PTZ zoom, infrared night-vision filters, and AI bounding boxes correlating suspects, facial vectors, and vehicle license plates (MH-02-CB-8841).'
     },
     {
-      title: 'Multi-Camera Timeline & Clock Drift Normalization',
-      subtitle: 'Reconstructing the Spatial Crime Trajectory',
+      title: 'Multi-Camera Timeline & Drift Normalization',
+      subtitle: 'Reconstructing the Ground-Truth Spatial Trajectory',
       icon: GitMerge,
-      iconColor: 'text-[#BF5AF2]',
+      iconColor: 'text-[#7C3AED] bg-[#F5F3FF]',
       targetTab: 'correlation' as ScreenTab,
-      body: 'DVR camera internal clocks often drift out of sync. Our normalization engine computes exact time offsets to align disparate cameras into one continuous ground-truth timeline, tracing the suspect from Entrance (C01) to Vault (C05) to Getaway Vehicle (C07).'
+      body: 'DVR camera internal clocks often drift out of sync. Our normalization engine computes time offsets to synchronize disparate cameras into one continuous timeline from Entrance (C01) to Vault (C05) to Exit (C07).'
     },
     {
       title: 'Court Evidence Certification (Sec 63 BSA / Sec 65B)',
-      subtitle: 'Automated Judicial Reporting & Cryptographic Custody',
+      subtitle: 'Automated Judicial Reporting & Cryptographic Ledger',
       icon: FileCheck,
-      iconColor: 'text-[#30D158]',
+      iconColor: 'text-[#16A34A] bg-[#DCFCE7]',
       targetTab: 'reports' as ScreenTab,
-      body: 'Generates comprehensive forensic examination reports alongside Section 63 BSA (Bharatiya Sakshya Adhiniyam 2023) and Section 65B electronic certificates. Every step is anchored in a 5-block cryptographic hash ledger compliant with NIST CFTT standards.'
+      body: 'Generates forensic examination reports alongside statutory Section 63 BSA (Bharatiya Sakshya Adhiniyam 2023) and Section 65B electronic evidence certificates anchored in a 5-block cryptographic ledger.'
     }
   ];
 
@@ -101,93 +98,90 @@ export const GuidedTourModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="mac-panel-elevated w-full max-w-2xl rounded-2xl border border-[#2D3A50] shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white w-full max-w-xl rounded-xl border border-[#CBD5E1] shadow-xl overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="h-14 border-b border-[#232C3D] bg-[#121620] px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Sparkles className="w-5 h-5 text-[#BF5AF2]" />
+        <div className="h-12 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#7C3AED]" />
             <div>
-              <h3 className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-                Hackathon Jury Walkthrough · Product Tour
+              <h3 className="text-xs font-bold text-[#0F172A] font-mono uppercase tracking-wider">
+                Product Tour · Step {currentStepIndex + 1} of {tourSteps.length}
               </h3>
-              <span className="text-[10px] text-[#8E9AA8]">
-                Step {currentStepIndex + 1} of {tourSteps.length}
-              </span>
             </div>
           </div>
 
           <button
             onClick={() => setIsTourModalOpen(false)}
-            className="p-1.5 rounded-md hover:bg-white/10 text-[#8E9AA8] hover:text-white"
+            className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Content */}
-        <div className="p-8 space-y-6">
-          <div className="flex items-start gap-4">
-            <div className={`w-14 h-14 rounded-2xl bg-[#18202E] border border-white/10 flex items-center justify-center ${currentStep.iconColor} shadow-mac-bevel shrink-0`}>
-              <Icon className="w-7 h-7" />
+        <div className="p-6 space-y-4">
+          <div className="flex items-start gap-3.5">
+            <div className={`w-11 h-11 rounded-lg flex items-center justify-center ${currentStep.iconColor} shrink-0`}>
+              <Icon className="w-6 h-6" />
             </div>
 
-            <div className="space-y-1">
-              <span className="text-xs font-mono font-bold uppercase text-[#8E9AA8] tracking-wider">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-mono font-bold uppercase text-[#64748B] tracking-wider">
                 {currentStep.subtitle}
               </span>
-              <h2 className="text-lg font-bold text-white tracking-tight">
+              <h2 className="text-base font-bold text-[#0F172A] tracking-tight">
                 {currentStep.title}
               </h2>
             </div>
           </div>
 
-          <p className="text-sm text-[#A2B0C0] leading-relaxed">
+          <p className="text-xs text-[#475569] leading-relaxed">
             {currentStep.body}
           </p>
 
-          <div className="p-4 rounded-xl bg-[#0C1017] border border-[#232C3D] flex items-center justify-between">
-            <div className="text-xs font-mono text-[#8E9AA8]">
-              Target Module: <strong className="text-white">{currentStep.targetTab.toUpperCase()}</strong>
+          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
+            <div className="text-[11px] font-mono text-[#64748B]">
+              Screen: <strong className="text-[#0F172A]">{currentStep.targetTab.toUpperCase()}</strong>
             </div>
             <button
               onClick={handleJumpToScreen}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1C2330] hover:bg-[#252F40] text-[#64D2FF] text-xs font-mono border border-[#334055] transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-white hover:bg-[#F1F5F9] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors shadow-xs"
             >
-              <span>Jump Directly into Screen</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Go to Screen</span>
+              <ArrowRight className="w-3 h-3" />
             </button>
           </div>
         </div>
 
-        {/* Modal Footer Controls */}
-        <div className="h-16 border-t border-[#232C3D] bg-[#121620] px-6 flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
+        {/* Modal Footer */}
+        <div className="h-13 border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 flex items-center justify-between">
+          <div className="flex items-center gap-1">
             {tourSteps.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentStepIndex(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  currentStepIndex === idx ? 'w-6 bg-[#0A84FF]' : 'w-2 bg-[#2D3A50] hover:bg-[#405270]'
+                className={`h-1.5 rounded-full transition-all ${
+                  currentStepIndex === idx ? 'w-5 bg-[#0071E3]' : 'w-1.5 bg-[#CBD5E1]'
                 }`}
               />
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {currentStepIndex > 0 && (
               <button
                 onClick={handlePrev}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs text-[#8E9AA8] hover:text-white font-medium transition-colors"
+                className="flex items-center gap-1 px-2.5 py-1 rounded text-xs text-[#64748B] hover:text-[#0F172A] font-medium"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3 h-3" />
                 <span>Previous</span>
               </button>
             )}
 
             <button
               onClick={handleNext}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#0066CC] hover:from-[#1E8FFF] text-white font-semibold text-xs shadow-mac-bevel transition-all"
+              className="flex items-center gap-1 px-4 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white font-semibold text-xs shadow-xs transition-all"
             >
               <span>{currentStepIndex === tourSteps.length - 1 ? 'Finish Tour' : 'Next Step'}</span>
               <ArrowRight className="w-3.5 h-3.5" />

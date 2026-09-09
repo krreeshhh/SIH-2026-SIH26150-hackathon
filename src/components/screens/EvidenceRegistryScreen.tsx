@@ -3,9 +3,6 @@ import {
   Archive,
   Terminal,
   Download,
-  ShieldCheck,
-  FileCode,
-  HardDrive,
   Copy,
   Check
 } from 'lucide-react';
@@ -14,7 +11,6 @@ import { useForensic } from '../../context/ForensicContext';
 export const EvidenceRegistryScreen: React.FC = () => {
   const {
     caseDetails,
-    recoveredFragments,
     openHexViewer,
     setIsExportModalOpen
   } = useForensic();
@@ -49,7 +45,7 @@ export const EvidenceRegistryScreen: React.FC = () => {
     {
       id: 'EVD-ANPR-MH02CB8841.JPG',
       name: 'Extracted ANPR High-Resolution Keyframe',
-      type: 'Cryptographic Frame Snapshot',
+      type: 'Frame Snapshot',
       size: '4.8 MB',
       hash: '98d30112fa78901234bc5678901234def5678901234567890abcdef123456789',
       status: 'VERIFIED',
@@ -67,16 +63,16 @@ export const EvidenceRegistryScreen: React.FC = () => {
   ];
 
   return (
-    <div className="h-full overflow-y-auto p-6 space-y-6 bg-[#0A0D13]">
+    <div className="h-full overflow-y-auto p-6 space-y-6 bg-[#F8FAFC]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#8E9AA8] uppercase">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#64748B] uppercase">
             <span>Evidence Master</span>
             <span>•</span>
-            <span className="text-[#64D2FF]">Cryptographic Artifact Inventory</span>
+            <span className="text-[#0071E3]">Artifact Inventory</span>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight mt-1">
+          <h1 className="text-xl lg:text-2xl font-bold text-[#0F172A] tracking-tight mt-1">
             Evidence Registry & Raw Hex Inspector
           </h1>
         </div>
@@ -84,7 +80,7 @@ export const EvidenceRegistryScreen: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsExportModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#0066CC] hover:from-[#1E8FFF] text-white text-xs font-semibold shadow-mac-bevel transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white text-xs font-semibold shadow-xs transition-all"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Seizure Package</span>
@@ -93,66 +89,66 @@ export const EvidenceRegistryScreen: React.FC = () => {
       </div>
 
       {/* Table of Evidence Containers */}
-      <div className="mac-panel p-6 rounded-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-[#232C3D] pb-3">
+      <div className="mac-panel p-5 rounded-xl space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
           <div className="flex items-center gap-2">
-            <Archive className="w-4 h-4 text-[#0A84FF]" />
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
+            <Archive className="w-4 h-4 text-[#0071E3]" />
+            <h2 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
               Seized Artifacts & Image Registry
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#30D158]">All Hashes Attested</span>
+          <span className="text-xs font-mono text-[#16A34A] font-semibold">All Hashes Attested</span>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2">
           {evidenceItems.map((item) => (
             <div
               key={item.id}
-              className="p-4 rounded-xl bg-[#141923] border border-[#232C3D] hover:border-[#384860] transition-all space-y-3"
+              className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-all space-y-2"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-white font-mono">{item.id}</span>
-                    <span className="text-xs font-mono text-[#64D2FF] bg-[#16202C] px-2 py-0.5 rounded border border-[#2D3C52]">
+                    <span className="text-xs font-bold text-[#0F172A] font-mono">{item.id}</span>
+                    <span className="text-[10px] font-mono text-[#0071E3] bg-[#EBF5FF] px-1.5 py-0.2 rounded font-medium">
                       {item.type}
                     </span>
                   </div>
-                  <div className="text-xs text-[#A2B0C0] mt-0.5">{item.name}</div>
+                  <div className="text-xs text-[#64748B] mt-0.5">{item.name}</div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => openHexViewer(`${item.name} (${item.id})`, 0)}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1C2330] hover:bg-[#242D3C] text-[#64D2FF] text-xs font-mono border border-[#334055] transition-colors"
+                    className="flex items-center gap-1 px-2 py-1 rounded bg-white hover:bg-[#F8FAFC] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors shadow-xs"
                   >
-                    <Terminal className="w-3.5 h-3.5" />
+                    <Terminal className="w-3 h-3" />
                     <span>Inspect Hex</span>
                   </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                <div className="p-2 rounded bg-[#0F131C] border border-white/5 flex justify-between">
-                  <span className="text-[#8E9AA8]">Container Size:</span>
-                  <span className="text-white font-semibold">{item.size}</span>
+                <div className="p-1.5 rounded bg-white border border-[#E2E8F0] flex justify-between">
+                  <span className="text-[#64748B]">Size:</span>
+                  <span className="text-[#0F172A] font-medium">{item.size}</span>
                 </div>
-                <div className="p-2 rounded bg-[#0F131C] border border-white/5 flex justify-between">
-                  <span className="text-[#8E9AA8]">Sector Scope:</span>
-                  <span className="text-white">{item.sectors}</span>
+                <div className="p-1.5 rounded bg-white border border-[#E2E8F0] flex justify-between">
+                  <span className="text-[#64748B]">Sector Scope:</span>
+                  <span className="text-[#0F172A]">{item.sectors}</span>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded bg-[#0A0D14] border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-2">
+              <div className="p-2 rounded bg-white border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-1">
                 <div className="truncate">
-                  <span className="text-[#8E9AA8] mr-2">SHA-256:</span>
-                  <span className="text-[#30D158] truncate">{item.hash}</span>
+                  <span className="text-[#64748B] mr-2">SHA-256:</span>
+                  <span className="text-[#16A34A] truncate font-medium">{item.hash}</span>
                 </div>
                 <button
                   onClick={() => copyText(item.hash, item.id)}
-                  className="flex items-center gap-1 text-[11px] text-[#0A84FF] hover:text-[#64D2FF] shrink-0"
+                  className="flex items-center gap-1 text-[11px] text-[#0071E3] hover:text-[#0066CC] shrink-0"
                 >
-                  {copiedId === item.id ? <Check className="w-3 h-3 text-[#30D158]" /> : <Copy className="w-3 h-3" />}
+                  {copiedId === item.id ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedId === item.id ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>

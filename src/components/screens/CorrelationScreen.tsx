@@ -4,16 +4,9 @@ import {
   Clock,
   CheckCircle2,
   Camera,
-  ArrowRight,
-  ArrowDown,
-  Sparkles,
   Play,
   Layers,
-  MapPin,
-  Car,
-  User,
-  ShieldAlert,
-  Activity
+  MapPin
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { CorrelationStep } from '../../types/forensics';
@@ -24,7 +17,6 @@ export const CorrelationScreen: React.FC = () => {
     correlationSteps,
     selectedCorrelationStep,
     setSelectedCorrelationStep,
-    channels,
     setSelectedChannelId,
     setActiveTab
   } = useForensic();
@@ -43,16 +35,16 @@ export const CorrelationScreen: React.FC = () => {
   ];
 
   return (
-    <div className="h-full overflow-y-auto p-6 space-y-6 bg-[#0A0D13]">
+    <div className="h-full overflow-y-auto p-6 space-y-6 bg-[#F8FAFC]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#8E9AA8] uppercase">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#64748B] uppercase">
             <span>Module 04</span>
             <span>•</span>
-            <span className="text-[#BF5AF2]">Cross-Camera Spatial Tracking</span>
+            <span className="text-[#7C3AED]">Cross-Camera Spatial Tracking</span>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight mt-1">
+          <h1 className="text-xl lg:text-2xl font-bold text-[#0F172A] tracking-tight mt-1">
             Multi-Camera Correlation & Timestamp Normalization
           </h1>
         </div>
@@ -60,75 +52,75 @@ export const CorrelationScreen: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setActiveTab('fusion')}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1C2330] hover:bg-[#252F40] text-white text-xs font-medium border border-[#334055] transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-medium border border-[#CBD5E1] transition-all shadow-xs"
           >
-            <Layers className="w-3.5 h-3.5 text-[#64D2FF]" />
+            <Layers className="w-3.5 h-3.5 text-[#0071E3]" />
             <span>Open Video + Log Fusion</span>
           </button>
         </div>
       </div>
 
-      {/* Timestamp Normalization Hero Banner (Visual Clock Offset Normalizer) */}
-      <div className="mac-panel-elevated p-6 rounded-xl space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#232C3D] pb-4">
+      {/* Timestamp Normalization Hero Banner */}
+      <div className="mac-panel p-5 rounded-xl space-y-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#30D158]/20 border border-[#30D158]/40 flex items-center justify-center text-[#30D158]">
-              <Clock className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-lg bg-[#DCFCE7] border border-[#86EFAC] flex items-center justify-center text-[#16A34A]">
+              <Clock className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white uppercase font-mono tracking-wider">
+              <h2 className="text-xs font-bold text-[#0F172A] uppercase font-mono tracking-wider">
                 Automated Timestamp Normalization Engine
               </h2>
-              <p className="text-xs text-[#A2B0C0] mt-0.5">
-                Surveillance cameras often run asynchronous internal clocks. The normalization engine automatically computes clock drift offsets against forensic reference time.
+              <p className="text-xs text-[#475569] mt-0.5">
+                Surveillance camera clock drift offset compensation against forensic reference time.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-[#30D158] bg-[#12241A] px-3 py-1.5 rounded-lg border border-[#30D158]/30">
-            <CheckCircle2 className="w-4 h-4" />
+          <div className="flex items-center gap-1.5 text-xs font-mono text-[#16A34A] bg-[#DCFCE7] px-2.5 py-1 rounded-md border border-[#86EFAC]">
+            <CheckCircle2 className="w-3.5 h-3.5" />
             <span className="font-bold">ALL 16 CHANNELS SYNCHRONIZED</span>
           </div>
         </div>
 
         {/* 4 Camera Drift Sample Table */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {channelDriftSamples.map((s, idx) => (
-            <div key={idx} className="p-3 rounded-lg bg-[#141923] border border-[#232C3D] space-y-2">
-              <div className="text-xs font-bold text-white truncate">{s.cam}</div>
+            <div key={idx} className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+              <div className="text-xs font-bold text-[#0F172A] truncate">{s.cam}</div>
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-[#8E9AA8]">DVR Raw:</span>
-                <span className="text-[#FF9F0A]">{s.raw}</span>
+                <span className="text-[#64748B]">DVR Raw:</span>
+                <span className="text-[#D97706]">{s.raw}</span>
               </div>
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-[#8E9AA8]">Offset:</span>
-                <span className="text-[#64D2FF]">{s.drift}</span>
+                <span className="text-[#64748B]">Offset:</span>
+                <span className="text-[#0071E3] font-medium">{s.drift}</span>
               </div>
-              <div className="flex justify-between text-xs font-mono pt-1.5 border-t border-white/5">
-                <span className="text-[#8E9AA8]">Normalized:</span>
-                <span className="text-[#30D158] font-bold">{s.normalized}</span>
+              <div className="flex justify-between text-xs font-mono pt-1 border-t border-[#E2E8F0]">
+                <span className="text-[#64748B]">Normalized:</span>
+                <span className="text-[#16A34A] font-bold">{s.normalized}</span>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Horizontal Multi-Camera Correlation Flow (Interactive Event Progression) */}
-      <div className="mac-panel p-6 rounded-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-[#232C3D] pb-3">
+      {/* Horizontal Multi-Camera Correlation Flow */}
+      <div className="mac-panel p-5 rounded-xl space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
           <div className="flex items-center gap-2">
-            <GitMerge className="w-4 h-4 text-[#BF5AF2]" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
+            <GitMerge className="w-4 h-4 text-[#7C3AED]" />
+            <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
               Chronological Incident Trajectory (#SUSPECT-01)
             </h3>
           </div>
-          <span className="text-xs font-mono text-[#8E9AA8]">
+          <span className="text-[11px] font-mono text-[#64748B]">
             Click any step to inspect cross-camera evidence
           </span>
         </div>
 
         {/* Horizontal Pipeline Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
           {correlationSteps.map((step) => {
             const isSelected = selectedCorrelationStep?.stepNumber === step.stepNumber;
 
@@ -136,26 +128,24 @@ export const CorrelationScreen: React.FC = () => {
               <div
                 key={step.stepNumber}
                 onClick={() => handleSelectStep(step)}
-                className={`p-4 rounded-xl border transition-all cursor-pointer relative ${
+                className={`p-3 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#1D172E] border-[#BF5AF2] shadow-mac-glow'
-                    : 'bg-[#141923] border-[#232C3D] hover:border-[#384860]'
+                    ? 'bg-[#F5F3FF] border-[#7C3AED] shadow-xs'
+                    : 'bg-[#F8FAFC] border-[#E2E8F0] hover:bg-white hover:border-[#CBD5E1]'
                 }`}
               >
-                {/* Step badge */}
-                <div className="flex items-center justify-between mb-2">
-                  <span className="px-2 py-0.5 rounded bg-[#BF5AF2]/20 text-[#BF5AF2] text-[10px] font-mono font-bold">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="px-1.5 py-0.2 rounded bg-[#EDE9FE] text-[#7C3AED] text-[10px] font-mono font-bold">
                     STEP 0{step.stepNumber}
                   </span>
-                  <span className="text-[11px] font-mono text-[#30D158] font-bold">
-                    {step.confidence}% Match
+                  <span className="text-[10px] font-mono text-[#16A34A] font-bold">
+                    {step.confidence}%
                   </span>
                 </div>
 
-                <div className="text-xs font-mono text-[#64D2FF] font-semibold">{step.channelName}</div>
-                <div className="text-sm font-bold text-white mt-1 leading-snug">{step.action}</div>
-                <div className="text-[11px] text-[#30D158] font-mono mt-2">{step.timeNormalized}</div>
-                <div className="text-[10px] text-[#8E9AA8] font-mono mt-0.5">Raw: {step.timeRaw}</div>
+                <div className="text-xs font-mono text-[#0071E3] font-semibold">{step.channelName}</div>
+                <div className="text-xs font-bold text-[#0F172A] mt-0.5 leading-snug">{step.action}</div>
+                <div className="text-[10px] text-[#16A34A] font-mono mt-1.5">{step.timeNormalized}</div>
               </div>
             );
           })}
@@ -164,50 +154,50 @@ export const CorrelationScreen: React.FC = () => {
 
       {/* Detailed Evidence Correlation Inspector */}
       {selectedCorrelationStep && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left 7 Cols: Incident Narrative & Spatial Zone */}
-          <div className="lg:col-span-7 mac-panel p-6 rounded-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#232C3D] pb-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left 7 Cols: Incident Narrative */}
+          <div className="lg:col-span-7 mac-panel p-5 rounded-xl space-y-3">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FF453A]" />
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                  Spatial Incident Details: Step 0{selectedCorrelationStep.stepNumber}
+                <MapPin className="w-4 h-4 text-[#DC2626]" />
+                <h4 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
+                  Spatial Details: Step 0{selectedCorrelationStep.stepNumber}
                 </h4>
               </div>
-              <span className="text-xs font-mono text-[#64D2FF] bg-[#16202C] px-2 py-0.5 rounded">
+              <span className="text-xs font-mono text-[#0071E3] bg-[#EBF5FF] px-2 py-0.5 rounded">
                 {selectedCorrelationStep.zone}
               </span>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-lg bg-[#141923] border border-[#232C3D]">
-                <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block mb-1">
+            <div className="space-y-2 text-xs">
+              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[10px] text-[#64748B] uppercase font-mono block mb-0.5">
                   Actor & Physical Description
                 </span>
-                <span className="text-sm font-semibold text-white">
+                <span className="text-xs font-semibold text-[#0F172A]">
                   {selectedCorrelationStep.actor}
                 </span>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#141923] border border-[#232C3D]">
-                <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block mb-1">
+              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[10px] text-[#64748B] uppercase font-mono block mb-0.5">
                   Investigative Forensic Finding
                 </span>
-                <p className="text-xs text-[#E2E8F0] leading-relaxed">
+                <p className="text-xs text-[#334155] leading-relaxed">
                   {selectedCorrelationStep.description}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-lg bg-[#141923] border border-[#232C3D]">
-                  <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block">Normalized Timestamp</span>
-                  <span className="text-xs font-bold text-[#30D158] font-mono mt-1 block">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span className="text-[10px] text-[#64748B] uppercase font-mono block">Normalized Timestamp</span>
+                  <span className="text-xs font-bold text-[#16A34A] font-mono mt-0.5 block">
                     {selectedCorrelationStep.timeNormalized}
                   </span>
                 </div>
-                <div className="p-3 rounded-lg bg-[#141923] border border-[#232C3D]">
-                  <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block">Delta Since Ingress</span>
-                  <span className="text-xs font-bold text-[#64D2FF] font-mono mt-1 block">
+                <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span className="text-[10px] text-[#64748B] uppercase font-mono block">Delta Since Ingress</span>
+                  <span className="text-xs font-bold text-[#0071E3] font-mono mt-0.5 block">
                     +{selectedCorrelationStep.deltaSeconds} Seconds
                   </span>
                 </div>
@@ -215,33 +205,32 @@ export const CorrelationScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Right 5 Cols: Video Snapshot Evidence Reference */}
-          <div className="lg:col-span-5 mac-panel p-6 rounded-xl space-y-4 flex flex-col justify-between">
+          {/* Right 5 Cols: Video Snapshot Reference */}
+          <div className="lg:col-span-5 mac-panel p-5 rounded-xl space-y-3 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 border-b border-[#232C3D] pb-3">
-                <Camera className="w-4 h-4 text-[#0A84FF]" />
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2.5">
+                <Camera className="w-4 h-4 text-[#0071E3]" />
+                <h4 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
                   Cryptographic Frame Snapshot
                 </h4>
               </div>
 
-              <div className="mt-4 p-4 rounded-xl bg-[#090C12] border border-[#232C3D] space-y-3">
-                <div className="h-32 rounded-lg bg-[#121620] border border-white/5 flex flex-col items-center justify-center text-center p-4 relative overflow-hidden">
-                  <div className="absolute inset-0 cctv-scanlines pointer-events-none" />
-                  <span className="text-xs font-mono font-bold text-[#30D158] z-10">
-                    [EVIDENCE SNAPSHOT CROP: {selectedCorrelationStep.channelId}]
+              <div className="mt-3 p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                <div className="h-28 rounded-md bg-[#0F172A] flex flex-col items-center justify-center text-center p-3 relative overflow-hidden">
+                  <span className="text-xs font-mono font-bold text-[#4ADE80]">
+                    [SNAPSHOT: {selectedCorrelationStep.channelId}]
                   </span>
-                  <span className="text-[10px] font-mono text-[#A2B0C0] mt-1 z-10">
+                  <span className="text-[10px] font-mono text-[#94A3B8] mt-0.5">
                     {selectedCorrelationStep.timeNormalized}
                   </span>
-                  <span className="text-[10px] font-mono text-[#64D2FF] mt-2 z-10">
+                  <span className="text-[10px] font-mono text-[#60A5FA] mt-1">
                     Ref: {selectedCorrelationStep.evidenceRef}
                   </span>
                 </div>
 
-                <div className="flex justify-between text-[11px] font-mono text-[#8E9AA8]">
+                <div className="flex justify-between text-[10px] font-mono text-[#64748B]">
                   <span>Frame Hash:</span>
-                  <span className="text-white">e8c9...31f2</span>
+                  <span className="text-[#0F172A]">e8c9...31f2</span>
                 </div>
               </div>
             </div>
@@ -252,10 +241,10 @@ export const CorrelationScreen: React.FC = () => {
                   setSelectedChannelId(selectedCorrelationStep.channelId);
                   setActiveTab('video');
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#0066CC] text-white font-semibold text-xs shadow-mac-bevel transition-all"
+                className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white font-semibold text-xs transition-all shadow-xs"
               >
                 <Play className="w-3.5 h-3.5" />
-                <span>Jump to Live Camera Feed ({selectedCorrelationStep.channelId})</span>
+                <span>Jump to Camera Feed ({selectedCorrelationStep.channelId})</span>
               </button>
             </div>
           </div>

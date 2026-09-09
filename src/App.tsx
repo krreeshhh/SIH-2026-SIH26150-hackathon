@@ -22,7 +22,7 @@ const ForensicMainContent: React.FC = () => {
   const { activeTab } = useForensic();
 
   return (
-    <main className="flex-1 overflow-hidden relative">
+    <main className="flex-1 overflow-hidden relative bg-[#F8FAFC]">
       {activeTab === 'overview' && <OverviewScreen />}
       {activeTab === 'devices' && <DevicesScreen />}
       {activeTab === 'acquisition' && <AcquisitionScreen />}
@@ -41,7 +41,7 @@ const ForensicMainContent: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <ForensicProvider>
-      <div className="w-screen h-screen flex flex-col bg-[#0A0D13] text-[#E2E8F0] overflow-hidden select-none">
+      <div className="w-screen h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-hidden select-none">
         <TopBar />
         <div className="flex-1 flex overflow-hidden">
           <Sidebar />

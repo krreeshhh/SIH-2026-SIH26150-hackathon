@@ -4,22 +4,17 @@ import {
   Pause,
   SkipBack,
   SkipForward,
-  Maximize2,
   Moon,
-  Sun,
   Eye,
   EyeOff,
   ZoomIn,
   ZoomOut,
   Clock,
   Camera,
-  ShieldCheck,
-  AlertCircle,
   Car,
   User,
   Package,
   Activity,
-  Maximize,
   ArrowRight,
   Sparkles
 } from 'lucide-react';
@@ -56,7 +51,6 @@ export const VideoAnalysisScreen: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<CctvCanvasEngine>(new CctvCanvasEngine());
 
-  // Render loop
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -85,78 +79,73 @@ export const VideoAnalysisScreen: React.FC = () => {
     normalizedClockMode
   ]);
 
-  const channelDetections = detections.filter((d) => d.channelId === selectedChannel.id);
-
   const handleStep = (delta: number) => {
     sound.playClick(1.1);
     setVideoTime(Math.max(0, Math.min(60, videoTime + delta)));
   };
 
   return (
-    <div className="h-full flex flex-col bg-[#0A0D13] select-none overflow-hidden">
+    <div className="h-full flex flex-col bg-[#F8FAFC] select-none overflow-hidden">
       {/* Top Controls Toolbar */}
-      <div className="h-11 border-b border-[#232C3D] bg-[#0E121A] px-4 flex items-center justify-between z-10 text-xs">
+      <div className="h-11 border-b border-[#E2E8F0] bg-white px-4 flex items-center justify-between z-10 text-xs">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Camera className="w-4 h-4 text-[#0A84FF]" />
-            <span className="font-bold text-white font-mono uppercase tracking-wide">
+            <Camera className="w-4 h-4 text-[#0071E3]" />
+            <span className="font-bold text-[#0F172A] font-mono uppercase">
               {selectedChannel.name}
             </span>
           </div>
-          <span className="text-[#8E9AA8] font-mono">•</span>
-          <span className="text-xs text-[#A2B0C0] hidden md:inline font-mono">
+          <span className="text-[#CBD5E1] font-mono">•</span>
+          <span className="text-xs text-[#64748B] hidden md:inline font-mono">
             {selectedChannel.location}
           </span>
         </div>
 
         {/* View Mode & Enhancement Toggles */}
         <div className="flex items-center gap-2">
-          {/* Night Vision Toggle */}
           <button
             onClick={() => {
               sound.playClick(1.2);
               setNightVision(!nightVision);
             }}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
               nightVision
-                ? 'bg-[#12241A] text-[#30D158] border border-[#30D158]/40 shadow-sm'
-                : 'bg-[#161C26] text-[#8E9AA8] hover:text-white border border-[#2A3547]'
+                ? 'bg-[#DCFCE7] text-[#16A34A] border border-[#86EFAC]'
+                : 'bg-white text-[#64748B] hover:text-[#0F172A] border border-[#CBD5E1]'
             }`}
           >
             <Moon className="w-3.5 h-3.5" />
             <span>IR Night-Vision</span>
           </button>
 
-          {/* AI Bounding Boxes Toggle */}
           <button
             onClick={() => {
               sound.playClick(1.2);
               setShowAiOverlay(!showAiOverlay);
             }}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
               showAiOverlay
-                ? 'bg-[#182333] text-[#64D2FF] border border-[#0A84FF]/40 shadow-sm'
-                : 'bg-[#161C26] text-[#8E9AA8] hover:text-white border border-[#2A3547]'
+                ? 'bg-[#EBF5FF] text-[#0071E3] border border-[#93C5FD]'
+                : 'bg-white text-[#64748B] hover:text-[#0F172A] border border-[#CBD5E1]'
             }`}
           >
             {showAiOverlay ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-            <span>AI Vision HUD</span>
+            <span>AI HUD</span>
           </button>
 
-          {/* Clock Mode Toggle */}
           <button
             onClick={() => {
               sound.playClick(1.2);
               setNormalizedClockMode(!normalizedClockMode);
             }}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
               normalizedClockMode
-                ? 'bg-[#12241A] text-[#30D158] border border-[#30D158]/40'
-                : 'bg-[#2A2012] text-[#FF9F0A] border border-[#FF9F0A]/40'
+                ? 'bg-[#DCFCE7] text-[#16A34A] border border-[#86EFAC]'
+                : 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
-            <span>{normalizedClockMode ? 'Normalized Clock (Synced)' : 'DVR Raw Clock (Drift)'}</span>
+            <span>{normalizedClockMode ? 'Normalized (Synced)' : 'Raw Clock (Drift)'}</span>
           </button>
         </div>
       </div>
@@ -164,10 +153,10 @@ export const VideoAnalysisScreen: React.FC = () => {
       {/* 3-Column Main Workspace */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Column: Camera Channel List */}
-        <div className="w-56 border-r border-[#232C3D] bg-[#0C0F16] flex flex-col justify-between overflow-y-auto">
-          <div className="p-2 space-y-1">
-            <div className="px-2 py-1.5 text-[10px] font-semibold text-[#8E9AA8] uppercase tracking-wider font-mono">
-              Surveillance Feeds (16)
+        <div className="w-52 border-r border-[#E2E8F0] bg-white flex flex-col justify-between overflow-y-auto">
+          <div className="p-2 space-y-0.5">
+            <div className="px-2 py-1 text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wider font-mono">
+              Channels (16)
             </div>
 
             {channels.map((ch) => {
@@ -178,42 +167,42 @@ export const VideoAnalysisScreen: React.FC = () => {
                 <button
                   key={ch.id}
                   onClick={() => setSelectedChannelId(ch.id)}
-                  className={`w-full flex items-center justify-between p-2 rounded-lg text-left transition-all border ${
+                  className={`w-full flex items-center justify-between p-2 rounded-md text-left transition-all border ${
                     isSelected
-                      ? 'bg-[#182333] border-[#0A84FF] text-white shadow-mac-glow font-semibold'
-                      : 'bg-[#12161F] border-[#202736] text-[#A2B0C0] hover:text-white hover:border-[#384860]'
+                      ? 'bg-[#EBF5FF] border-[#0071E3] text-[#0071E3] font-semibold shadow-xs'
+                      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569] hover:bg-white hover:border-[#CBD5E1]'
                   }`}
                 >
-                  <div className="flex items-center gap-2 truncate">
-                    <span className="text-[11px] font-mono text-[#64D2FF] font-bold">{ch.id}</span>
-                    <span className="text-xs truncate">{ch.name.replace(/^C\d+\s*/, '')}</span>
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="text-[11px] font-mono text-[#0071E3] font-bold">{ch.id}</span>
+                    <span className="text-xs truncate text-[#0F172A]">{ch.name.replace(/^C\d+\s*/, '')}</span>
                   </div>
 
                   {isFlagged ? (
-                    <span className="w-2 h-2 rounded-full bg-[#FF453A] animate-ping" />
+                    <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
                   ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                   )}
                 </button>
               );
             })}
           </div>
 
-          <div className="p-3 border-t border-[#232C3D] bg-[#0A0D13]">
+          <div className="p-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC]">
             <button
               onClick={() => setActiveTab('correlation')}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#18202C] hover:bg-[#202B3B] text-[#BF5AF2] text-xs font-semibold border border-[#BF5AF2]/30 transition-colors"
+              className="w-full flex items-center justify-center gap-1 py-1.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[#7C3AED] text-xs font-semibold border border-[#CBD5E1] transition-colors shadow-xs"
             >
-              <span>Multi-Camera Timeline</span>
+              <span>Multi-Cam Timeline</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
         {/* Center Column: 4K Video Canvas Viewer */}
-        <div className="flex-1 flex flex-col bg-[#05070A] relative overflow-hidden">
+        <div className="flex-1 flex flex-col bg-[#0F172A] relative overflow-hidden">
           <div className="flex-1 flex items-center justify-center p-4 relative">
-            <div className="w-full h-full max-w-5xl max-h-[580px] rounded-xl overflow-hidden shadow-2xl border border-[#2D3A50] relative bg-black flex items-center justify-center">
+            <div className="w-full h-full max-w-5xl max-h-[560px] rounded-xl overflow-hidden shadow-lg border border-[#334155] relative bg-black flex items-center justify-center">
               <canvas
                 ref={canvasRef}
                 width={1280}
@@ -221,25 +210,24 @@ export const VideoAnalysisScreen: React.FC = () => {
                 className="w-full h-full object-contain"
               />
 
-              {/* PTZ Zoom Overlay badge */}
               {zoomLevel > 1 && (
-                <div className="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-black/80 text-[#64D2FF] font-mono text-xs border border-white/10 backdrop-blur-md">
-                  DIGITAL ZOOM: {zoomLevel.toFixed(1)}x
+                <div className="absolute top-4 left-4 px-2 py-0.5 rounded bg-black/75 text-white font-mono text-xs backdrop-blur-md">
+                  ZOOM: {zoomLevel.toFixed(1)}x
                 </div>
               )}
             </div>
           </div>
 
           {/* Bottom Scrubbing Bar & Playback Controls */}
-          <div className="h-20 border-t border-[#232C3D] bg-[#0E121A] px-6 flex flex-col justify-center gap-2">
-            {/* Scrubber Progress Track */}
+          <div className="h-16 border-t border-[#334155] bg-[#1E293B] px-6 flex flex-col justify-center gap-1.5 text-white">
+            {/* Scrubber */}
             <div className="flex items-center gap-3">
-              <span className="text-[11px] font-mono text-[#8E9AA8] w-12">
+              <span className="text-[11px] font-mono text-[#94A3B8] w-12">
                 00:{Math.floor(videoTime).toString().padStart(2, '0')}.{Math.floor((videoTime % 1) * 10)}
               </span>
 
               <div
-                className="flex-1 h-2 rounded-full bg-[#1C2433] relative cursor-pointer group"
+                className="flex-1 h-1.5 rounded-full bg-[#334155] relative cursor-pointer"
                 onClick={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const clickX = e.clientX - rect.left;
@@ -247,31 +235,22 @@ export const VideoAnalysisScreen: React.FC = () => {
                   setVideoTime(ratio * 60);
                 }}
               >
-                {/* Event bookmarks along timeline */}
-                <div className="absolute top-0 bottom-0 left-[18%] w-1.5 bg-[#FF9F0A] rounded-full" title="10:31:12 Suspect Entry" />
-                <div className="absolute top-0 bottom-0 left-[45%] w-1.5 bg-[#FF453A] rounded-full" title="10:32:05 Vault Access" />
-                <div className="absolute top-0 bottom-0 left-[75%] w-1.5 bg-[#30D158] rounded-full" title="10:33:17 Getaway Vehicle" />
-
                 <div
-                  className="h-full bg-gradient-to-r from-[#0A84FF] to-[#64D2FF] rounded-full relative"
+                  className="h-full bg-[#0071E3] rounded-full relative"
                   style={{ width: `${(videoTime / 60) * 100}%` }}
                 >
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-md border-2 border-[#0A84FF] group-hover:scale-125 transition-transform" />
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-sm" />
                 </div>
               </div>
 
-              <span className="text-[11px] font-mono text-[#8E9AA8] w-12 text-right">01:00.0</span>
+              <span className="text-[11px] font-mono text-[#94A3B8] w-12 text-right">01:00.0</span>
             </div>
 
             {/* Playback Buttons */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleStep(-1)}
-                  className="p-1.5 rounded hover:bg-[#1C2330] text-[#8E9AA8] hover:text-white transition-colors"
-                  title="Previous Frame"
-                >
-                  <SkipBack className="w-4 h-4" />
+                <button onClick={() => handleStep(-1)} className="p-1 rounded hover:bg-white/10 text-[#94A3B8] hover:text-white">
+                  <SkipBack className="w-3.5 h-3.5" />
                 </button>
 
                 <button
@@ -279,29 +258,22 @@ export const VideoAnalysisScreen: React.FC = () => {
                     sound.playClick(1.1);
                     setIsPlaying(!isPlaying);
                   }}
-                  className="px-4 py-1.5 rounded-lg bg-gradient-to-b from-[#0A84FF] to-[#0066CC] hover:from-[#1E8FFF] text-white flex items-center gap-1.5 text-xs font-semibold shadow-mac-bevel transition-all"
+                  className="px-3 py-1 rounded bg-[#0071E3] hover:bg-[#0066CC] text-white flex items-center gap-1 text-xs font-semibold"
                 >
-                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                   <span>{isPlaying ? 'Pause' : 'Play'}</span>
                 </button>
 
-                <button
-                  onClick={() => handleStep(1)}
-                  className="p-1.5 rounded hover:bg-[#1C2330] text-[#8E9AA8] hover:text-white transition-colors"
-                  title="Next Frame"
-                >
-                  <SkipForward className="w-4 h-4" />
+                <button onClick={() => handleStep(1)} className="p-1 rounded hover:bg-white/10 text-[#94A3B8] hover:text-white">
+                  <SkipForward className="w-3.5 h-3.5" />
                 </button>
 
-                {/* Speed selector */}
-                <div className="flex items-center gap-1 ml-3 text-[11px] font-mono text-[#8E9AA8]">
+                <div className="flex items-center gap-1 ml-2 text-[10px] font-mono text-[#94A3B8]">
                   {[0.5, 1, 2, 4].map((spd) => (
                     <button
                       key={spd}
                       onClick={() => setPlaybackSpeed(spd)}
-                      className={`px-2 py-0.5 rounded ${
-                        playbackSpeed === spd ? 'bg-[#232D3F] text-[#64D2FF] font-bold' : 'hover:text-white'
-                      }`}
+                      className={`px-1.5 py-0.2 rounded ${playbackSpeed === spd ? 'bg-white/20 text-white font-bold' : 'hover:text-white'}`}
                     >
                       {spd}x
                     </button>
@@ -309,22 +281,14 @@ export const VideoAnalysisScreen: React.FC = () => {
                 </div>
               </div>
 
-              {/* Zoom controls */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setZoomLevel(Math.max(1, zoomLevel - 0.5))}
-                  className="p-1.5 rounded hover:bg-[#1C2330] text-[#8E9AA8] hover:text-white transition-colors"
-                  title="Zoom Out"
-                >
-                  <ZoomOut className="w-4 h-4" />
+              {/* Zoom */}
+              <div className="flex items-center gap-1.5">
+                <button onClick={() => setZoomLevel(Math.max(1, zoomLevel - 0.5))} className="p-1 rounded hover:bg-white/10 text-[#94A3B8]">
+                  <ZoomOut className="w-3.5 h-3.5" />
                 </button>
                 <span className="text-xs font-mono text-white">{zoomLevel.toFixed(1)}x</span>
-                <button
-                  onClick={() => setZoomLevel(Math.min(4, zoomLevel + 0.5))}
-                  className="p-1.5 rounded hover:bg-[#1C2330] text-[#8E9AA8] hover:text-white transition-colors"
-                  title="Zoom In"
-                >
-                  <ZoomIn className="w-4 h-4" />
+                <button onClick={() => setZoomLevel(Math.min(4, zoomLevel + 0.5))} className="p-1 rounded hover:bg-white/10 text-[#94A3B8]">
+                  <ZoomIn className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -332,27 +296,21 @@ export const VideoAnalysisScreen: React.FC = () => {
         </div>
 
         {/* Right Column: AI Analysis & Forensic Metadata Panel */}
-        <div className="w-80 border-l border-[#232C3D] bg-[#0C0F16] flex flex-col justify-between overflow-y-auto">
-          <div className="p-4 space-y-4">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#232C3D] pb-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#0A84FF]" />
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+        <div className="w-72 border-l border-[#E2E8F0] bg-white flex flex-col justify-between overflow-y-auto">
+          <div className="p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
+              <div className="flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#0071E3]" />
+                <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
                   AI Vision Analytics
                 </h3>
               </div>
-              <span className="text-[10px] font-mono text-[#30D158] bg-[#12241A] px-1.5 py-0.5 rounded">
-                7 Detections
+              <span className="text-[10px] font-mono text-[#16A34A] bg-[#DCFCE7] px-1.5 py-0.2 rounded font-medium">
+                7 Events
               </span>
             </div>
 
-            {/* AI Event List */}
-            <div className="space-y-2">
-              <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block">
-                Correlated Event Triggers
-              </span>
-
+            <div className="space-y-1.5">
               {detections.map((evt) => {
                 const isSelected = selectedDetection?.id === evt.id;
                 let Icon = Activity;
@@ -368,31 +326,31 @@ export const VideoAnalysisScreen: React.FC = () => {
                       setSelectedDetection(evt);
                       setSelectedChannelId(evt.channelId);
                     }}
-                    className={`p-2.5 rounded-lg border transition-all cursor-pointer ${
+                    className={`p-2 rounded-lg border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#182333] border-[#0A84FF] shadow-mac-glow'
-                        : 'bg-[#12161F] border-[#202736] hover:border-[#384860]'
+                        ? 'bg-[#EBF5FF] border-[#0071E3] shadow-xs'
+                        : 'bg-[#F8FAFC] border-[#E2E8F0] hover:bg-white hover:border-[#CBD5E1]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <Icon className="w-3.5 h-3.5 text-[#64D2FF]" />
-                        <span className="text-xs font-bold text-white truncate max-w-[140px]">
+                        <Icon className="w-3.5 h-3.5 text-[#0071E3]" />
+                        <span className="text-xs font-bold text-[#0F172A] truncate max-w-[130px]">
                           {evt.label}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#30D158] font-bold">
+                      <span className="text-[10px] font-mono text-[#16A34A] font-bold">
                         {evt.confidence.toFixed(1)}%
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-[#8E9AA8] font-mono mt-1.5">
+                    <div className="flex items-center justify-between text-[10px] text-[#64748B] font-mono mt-1">
                       <span>{evt.normalizedTime} IST</span>
-                      <span className="text-[#64D2FF]">[{evt.channelId}]</span>
+                      <span className="text-[#0071E3]">[{evt.channelId}]</span>
                     </div>
 
                     {isSelected && (
-                      <p className="text-[11px] text-[#A2B0C0] mt-2 pt-1.5 border-t border-white/5 leading-tight">
+                      <p className="text-[11px] text-[#475569] mt-1.5 pt-1 border-t border-[#E2E8F0] leading-tight">
                         {evt.details}
                       </p>
                     )}
@@ -402,25 +360,16 @@ export const VideoAnalysisScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Technical Stream Telemetry */}
-          <div className="p-4 border-t border-[#232C3D] bg-[#0A0D13] space-y-2">
-            <span className="text-[10px] text-[#8E9AA8] uppercase font-mono block">Video Bitstream Parameters</span>
-            <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
-              <div className="p-1.5 rounded bg-[#12161F] border border-white/5">
-                <span className="text-[#8E9AA8] block text-[9px]">RESOLUTION</span>
-                <span className="text-white">{selectedChannel.resolution.split(' ')[0]}</span>
+          <div className="p-3 border-t border-[#E2E8F0] bg-[#F8FAFC] space-y-1.5">
+            <span className="text-[10px] text-[#64748B] uppercase font-mono block">Stream Telemetry</span>
+            <div className="grid grid-cols-2 gap-1 text-[11px] font-mono">
+              <div className="p-1 rounded bg-white border border-[#E2E8F0]">
+                <span className="text-[#64748B] block text-[9px]">RES</span>
+                <span className="text-[#0F172A]">{selectedChannel.resolution.split(' ')[0]}</span>
               </div>
-              <div className="p-1.5 rounded bg-[#12161F] border border-white/5">
-                <span className="text-[#8E9AA8] block text-[9px]">CODEC PROFILE</span>
-                <span className="text-[#30D158]">{selectedChannel.codec}</span>
-              </div>
-              <div className="p-1.5 rounded bg-[#12161F] border border-white/5">
-                <span className="text-[#8E9AA8] block text-[9px]">BITRATE</span>
-                <span className="text-white">{selectedChannel.bitrate}</span>
-              </div>
-              <div className="p-1.5 rounded bg-[#12161F] border border-white/5">
-                <span className="text-[#8E9AA8] block text-[9px]">DRIFT OFFSET</span>
-                <span className="text-[#FF9F0A]">{selectedChannel.timeDriftSeconds}s</span>
+              <div className="p-1 rounded bg-white border border-[#E2E8F0]">
+                <span className="text-[#64748B] block text-[9px]">CODEC</span>
+                <span className="text-[#16A34A]">{selectedChannel.codec}</span>
               </div>
             </div>
           </div>
