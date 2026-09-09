@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #0B0D11;
+    --surface-main: #12161F;
+    --surface-light: #1A212D;
+    --surface-border: #232C3D;
+    --titanium: #2A3444;
+    --accent-blue: #0A84FF;
+    --forensic-green: #30D158;
+    --forensic-amber: #FF9F0A;
+    --forensic-red: #FF453A;
+  }
+
+  body {
+    background-color: #0A0D14;
+    color: #E2E8F0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+  }
+
+  /* Custom Apple-like sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(18, 22, 31, 0.6);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+/* Subtle Apple Glass & Skeuomorphic Titanium classes */
+.mac-window {
+  background: linear-gradient(180deg, rgba(26, 33, 45, 0.85) 0%, rgba(14, 18, 25, 0.95) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mac-panel {
+  background: linear-gradient(180deg, #161B24 0%, #11151D 100%);
+  border: 1px solid #232C3D;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.mac-panel-subtle {
+  background: rgba(18, 22, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.mac-panel-elevated {
+  background: linear-gradient(180deg, #1C2330 0%, #141923 100%);
+  border: 1px solid #2D384C;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mac-button {
+  background: linear-gradient(180deg, #242D3C 0%, #1A212E 100%);
+  border: 1px solid #334055;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mac-button:hover {
+  background: linear-gradient(180deg, #2C374A 0%, #202939 100%);
+  border-color: #40516B;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.mac-button:active {
+  background: linear-gradient(180deg, #181E29 0%, #131821 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(1px);
+}
+
+.mac-button-primary {
+  background: linear-gradient(180deg, #0A84FF 0%, #0066CC 100%);
+  border: 1px solid #389BFF;
+  box-shadow: 0 2px 8px rgba(10, 132, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.15s ease;
+}
+.mac-button-primary:hover {
+  background: linear-gradient(180deg, #1E8FFF 0%, #0071E3 100%);
+  border-color: #5BA8FF;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.mac-button-green {
+  background: linear-gradient(180deg, #30D158 0%, #249D42 100%);
+  border: 1px solid #45DE6B;
+  box-shadow: 0 2px 8px rgba(48, 209, 88, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.mac-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "SF Mono", "JetBrains Mono", monospace;
+}
+
+.cctv-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+}
+
+.cctv-hud-text {
+  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  text-shadow: 0 0 4px rgba(0, 255, 100, 0.8), 0 0 1px #000;
+}
+
+.cctv-timestamp-text {
+  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  text-shadow: 0 1px 2px #000, 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Monospace data grid styling */
+.forensic-hex-grid {
+  font-family: "SF Mono", "JetBrains Mono", monospace;
+  line-height: 1.45;
+  font-size: 12px;
+}

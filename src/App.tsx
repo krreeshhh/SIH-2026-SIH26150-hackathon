@@ -1,0 +1,61 @@
+import React from 'react';
+import { ForensicProvider, useForensic } from './context/ForensicContext';
+import { TopBar } from './components/layout/TopBar';
+import { Sidebar } from './components/layout/Sidebar';
+import { StatusBar } from './components/layout/StatusBar';
+import { OverviewScreen } from './components/screens/OverviewScreen';
+import { DevicesScreen } from './components/screens/DevicesScreen';
+import { AcquisitionScreen } from './components/screens/AcquisitionScreen';
+import { RecoveryScreen } from './components/screens/RecoveryScreen';
+import { VideoAnalysisScreen } from './components/screens/VideoAnalysisScreen';
+import { CorrelationScreen } from './components/screens/CorrelationScreen';
+import { EvidenceFusionScreen } from './components/screens/EvidenceFusionScreen';
+import { EvidenceRegistryScreen } from './components/screens/EvidenceRegistryScreen';
+import { ChainOfCustodyScreen } from './components/screens/ChainOfCustodyScreen';
+import { ReportScreen } from './components/screens/ReportScreen';
+import { SettingsScreen } from './components/screens/SettingsScreen';
+import { HexViewerModal } from './components/modals/HexViewerModal';
+import { ExportEvidenceModal } from './components/modals/ExportEvidenceModal';
+import { GuidedTourModal } from './components/modals/GuidedTourModal';
+
+const ForensicMainContent: React.FC = () => {
+  const { activeTab } = useForensic();
+
+  return (
+    <main className="flex-1 overflow-hidden relative">
+      {activeTab === 'overview' && <OverviewScreen />}
+      {activeTab === 'devices' && <DevicesScreen />}
+      {activeTab === 'acquisition' && <AcquisitionScreen />}
+      {activeTab === 'recovery' && <RecoveryScreen />}
+      {activeTab === 'video' && <VideoAnalysisScreen />}
+      {activeTab === 'correlation' && <CorrelationScreen />}
+      {activeTab === 'fusion' && <EvidenceFusionScreen />}
+      {activeTab === 'evidence' && <EvidenceRegistryScreen />}
+      {activeTab === 'custody' && <ChainOfCustodyScreen />}
+      {activeTab === 'reports' && <ReportScreen />}
+      {activeTab === 'settings' && <SettingsScreen />}
+    </main>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <ForensicProvider>
+      <div className="w-screen h-screen flex flex-col bg-[#0A0D13] text-[#E2E8F0] overflow-hidden select-none">
+        <TopBar />
+        <div className="flex-1 flex overflow-hidden">
+          <Sidebar />
+          <ForensicMainContent />
+        </div>
+        <StatusBar />
+
+        {/* Global Forensic Modals */}
+        <HexViewerModal />
+        <ExportEvidenceModal />
+        <GuidedTourModal />
+      </div>
+    </ForensicProvider>
+  );
+};
+
+export default App;
