@@ -1,6 +1,5 @@
 import React from 'react';
 import { ForensicProvider, useForensic } from './context/ForensicContext';
-import { TopBar } from './components/layout/TopBar';
 import { Sidebar } from './components/layout/Sidebar';
 import { StatusBar } from './components/layout/StatusBar';
 import { OverviewScreen } from './components/screens/OverviewScreen';
@@ -42,7 +41,6 @@ export const App: React.FC = () => {
   return (
     <ForensicProvider>
       <div className="w-screen h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-hidden select-none">
-        <TopBar />
         <div className="flex-1 flex overflow-hidden">
           <Sidebar />
           <ForensicMainContent />
