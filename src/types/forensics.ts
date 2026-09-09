@@ -18,9 +18,9 @@ export type VendorType = 'hikvision' | 'dahua' | 'cpplus' | 'honeywell' | 'univi
 export interface VendorProfile {
   id: VendorType;
   name: string;
-  defaultModel: string;
+  deviceType: string;
   firmware: string;
-  magicHeader: string;
+  signatureName: string;
   filesystemName: string;
   indexStructure: string;
   videoFormat: string;
@@ -41,13 +41,11 @@ export interface CaseDetails {
   dateCreated: string;
   status: 'In Progress' | 'Acquired' | 'Recovered' | 'Verified' | 'Report Generated';
   vendor: VendorType;
-  model: string;
+  deviceType: string;
   firmware: string;
   channelsCount: number;
   storageSizeGb: number;
-  sha256Hash: string;
-  md5Hash: string;
-  sha3Hash: string;
+  integrityStatus: string;
   writeBlockerActive: boolean;
 }
 
@@ -62,7 +60,7 @@ export interface CameraChannel {
   codec: string;
   status: 'active' | 'recording' | 'flagged' | 'offline';
   eventsCount: number;
-  timeDriftSeconds: number; // Device clock offset from real world
+  timeDriftSeconds: number;
   rawTimestampSample: string;
   normalizedTimestampSample: string;
   thumbnailColor: string;
@@ -78,11 +76,10 @@ export interface RecoveredFragment {
   sizeMb: number;
   timestamp: string;
   status: 'valid' | 'partial' | 'corrupt';
-  mlConfidence: number; // 0-100%
+  mlConfidence: number;
   keyframesDetected: number;
   audioTrack: boolean;
   carvedMagic: string;
-  sha256Snippet: string;
   tags: string[];
 }
 
@@ -95,7 +92,7 @@ export interface AiDetectionEvent {
   type: 'person' | 'vehicle' | 'object' | 'motion' | 'entry_exit' | 'face' | 'license_plate';
   label: string;
   confidence: number;
-  bbox: { x: number; y: number; width: number; height: number }; // normalized 0-100%
+  bbox: { x: number; y: number; width: number; height: number };
   details: string;
   suspectId?: string;
   plateNumber?: string;
@@ -139,8 +136,7 @@ export interface CustodyBlock {
   evidenceId: string;
   sourceMedium: string;
   targetMedium: string;
-  sha256: string;
-  previousBlockHash: string;
+  integrityVerification: string;
   verificationStatus: 'VERIFIED' | 'PENDING' | 'INVALID';
   notes: string;
   cfttTestId: string;
@@ -153,11 +149,10 @@ export interface ForensicCertificateData {
   designation: string;
   laboratory: string;
   caseRef: string;
-  deviceHash: string;
-  hashAlgorithm: string;
-  deviceSerial: string;
+  integrityAttestation: string;
+  deviceType: string;
   acquisitionToolVersion: string;
-  writeBlockerSerial: string;
+  writeBlockerType: string;
   dateGenerated: string;
   legalText: string;
 }

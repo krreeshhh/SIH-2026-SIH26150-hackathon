@@ -130,48 +130,48 @@ export const DevicesScreen: React.FC = () => {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
               <span className="text-[#64748B]">Vendor / Manufacturer</span>
-              <span className="font-bold text-[#0F172A] font-mono">{currentProfile.name}</span>
+              <span className="font-bold text-[#0F172A]">{currentProfile.name}</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
-              <span className="text-[#64748B]">Model Series</span>
-              <span className="font-semibold text-[#0071E3] font-mono">{currentProfile.defaultModel}</span>
+              <span className="text-[#64748B]">Appliance Type</span>
+              <span className="font-semibold text-[#0071E3]">{currentProfile.deviceType}</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
-              <span className="text-[#64748B]">Firmware Build</span>
-              <span className="text-[#0F172A] font-mono">{currentProfile.firmware}</span>
+              <span className="text-[#64748B]">Operating System</span>
+              <span className="text-[#0F172A]">{currentProfile.firmware}</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
               <span className="text-[#64748B]">Surveillance Channels</span>
-              <span className="font-bold text-[#0F172A] font-mono">{caseDetails.channelsCount} Video Streams</span>
+              <span className="font-bold text-[#0F172A]">{caseDetails.channelsCount} Video Streams</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
               <span className="text-[#64748B]">Total Storage</span>
-              <span className="text-[#0F172A] font-mono">{caseDetails.storageSizeGb / 1000} TB (Surveillance HDD)</span>
+              <span className="text-[#0F172A]">{caseDetails.storageSizeGb / 1000} TB (Surveillance Storage)</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
               <span className="text-[#64748B]">Filesystem Architecture</span>
-              <span className="font-semibold text-[#16A34A] font-mono">{currentProfile.filesystemName}</span>
+              <span className="font-semibold text-[#16A34A]">{currentProfile.filesystemName}</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5 border-b border-[#F1F5F9]">
               <span className="text-[#64748B]">Recording Structure</span>
-              <span className="font-semibold text-[#16A34A] font-mono">Detected & Indexed</span>
+              <span className="font-semibold text-[#16A34A]">Detected & Indexed</span>
             </div>
 
             <div className="flex justify-between items-center py-1.5">
-              <span className="text-[#64748B]">Proprietary Container</span>
-              <span className="text-[#D97706] font-mono">{currentProfile.videoFormat}</span>
+              <span className="text-[#64748B]">Stream Container</span>
+              <span className="text-[#D97706]">{currentProfile.videoFormat}</span>
             </div>
           </div>
 
           <div className="pt-2">
             <button
-              onClick={() => openHexViewer(`Magic Header: ${currentProfile.magicHeader}`, 0)}
+              onClick={() => openHexViewer(`Signature: ${currentProfile.signatureName}`, 0)}
               className="w-full flex items-center justify-center gap-1.5 py-2 rounded-md bg-white hover:bg-[#F8FAFC] text-[#0071E3] font-mono text-xs border border-[#CBD5E1] transition-colors shadow-xs"
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -205,8 +205,8 @@ export const DevicesScreen: React.FC = () => {
                 </div>
                 <span className="text-[10px] font-mono text-[#16A34A] font-bold">PASS</span>
               </div>
-              <p className="text-[11px] font-mono text-[#64748B] pl-5.5">
-                Header magic: <span className="text-[#0071E3]">{currentProfile.magicHeader.substring(0, 36)}...</span>
+              <p className="text-[11px] text-[#64748B] pl-5.5">
+                Signature: <span className="text-[#0071E3] font-medium">{currentProfile.signatureName}</span>
               </p>
             </div>
 
@@ -219,7 +219,7 @@ export const DevicesScreen: React.FC = () => {
                 </div>
                 <span className="text-[10px] font-mono text-[#16A34A] font-bold">PASS</span>
               </div>
-              <p className="text-[11px] font-mono text-[#64748B] pl-5.5">
+              <p className="text-[11px] text-[#64748B] pl-5.5">
                 Index: <span className="text-[#0F172A]">{currentProfile.indexStructure}</span>
               </p>
             </div>
@@ -233,8 +233,8 @@ export const DevicesScreen: React.FC = () => {
                 </div>
                 <span className="text-[10px] font-mono text-[#16A34A] font-bold">PASS</span>
               </div>
-              <p className="text-[11px] font-mono text-[#64748B] pl-5.5">
-                Parser Driver: <span className="text-[#0071E3]">{currentProfile.decoderEngine}</span>
+              <p className="text-[11px] text-[#64748B] pl-5.5">
+                Parser Driver: <span className="text-[#0071E3] font-medium">{currentProfile.decoderEngine}</span>
               </p>
             </div>
 
@@ -247,7 +247,7 @@ export const DevicesScreen: React.FC = () => {
                 </div>
                 <span className="text-[10px] font-mono text-[#16A34A] font-bold">READY</span>
               </div>
-              <p className="text-[11px] font-mono text-[#64748B] pl-5.5">
+              <p className="text-[11px] text-[#64748B] pl-5.5">
                 Codecs: <span className="text-[#0F172A]">{currentProfile.supportedCodecs.join(', ')}</span>
               </p>
             </div>

@@ -5,7 +5,6 @@ import { VENDOR_PROFILES } from '../../data/vendors';
 
 export const StatusBar: React.FC = () => {
   const {
-    caseDetails,
     selectedVendor,
     acquisitionSpeedMb,
     writeBlockerLocked,
@@ -34,14 +33,14 @@ export const StatusBar: React.FC = () => {
 
         <div className="hidden lg:flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-[#0284C7]" />
-          <span>I/O: <span className="text-[#0F172A] font-medium">{acquisitionSpeedMb.toFixed(1)} MB/s</span></span>
+          <span>I/O BUS: <span className="text-[#0F172A] font-medium">{acquisitionSpeedMb.toFixed(1)} MB/s</span></span>
         </div>
       </div>
 
       {/* Right items */}
       <div className="flex items-center gap-3">
         <button
-          onClick={() => openHexViewer('Raw Sector LBA 0x00002000 (Index Table)', 8192)}
+          onClick={() => openHexViewer('Raw Sector LBA Table', 8192)}
           className="flex items-center gap-1 text-[#475569] hover:text-[#0071E3] transition-colors cursor-pointer"
         >
           <Terminal className="w-3 h-3" />
@@ -52,8 +51,7 @@ export const StatusBar: React.FC = () => {
 
         <div className="flex items-center gap-1.5">
           <Database className="w-3.5 h-3.5 text-[#16A34A]" />
-          <span>SHA-256: <span className="text-[#0F172A] font-mono">{caseDetails.sha256Hash.substring(0, 16)}...</span></span>
-          <span className="text-[#16A34A] font-semibold">[MATCH]</span>
+          <span>INTEGRITY: <span className="text-[#16A34A] font-semibold">VERIFIED BIT-FOR-BIT [MATCH]</span></span>
         </div>
       </div>
     </footer>

@@ -89,7 +89,7 @@ export const CorrelationScreen: React.FC = () => {
             <div key={idx} className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
               <div className="text-xs font-bold text-[#0F172A] truncate">{s.cam}</div>
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-[#64748B]">DVR Raw:</span>
+                <span className="text-[#64748B]">DVR Clock:</span>
                 <span className="text-[#D97706]">{s.raw}</span>
               </div>
               <div className="flex justify-between text-xs font-mono">
@@ -229,8 +229,8 @@ export const CorrelationScreen: React.FC = () => {
                 </div>
 
                 <div className="flex justify-between text-[10px] font-mono text-[#64748B]">
-                  <span>Frame Hash:</span>
-                  <span className="text-[#0F172A]">e8c9...31f2</span>
+                  <span>Frame Status:</span>
+                  <span className="text-[#16A34A] font-semibold">Integrity Verified</span>
                 </div>
               </div>
             </div>

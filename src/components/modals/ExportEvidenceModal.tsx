@@ -59,7 +59,7 @@ export const ExportEvidenceModal: React.FC = () => {
           ) : (
             <>
               <p className="text-[#475569] leading-relaxed">
-                Select the target container format. Includes cryptographic hash attestations, chain of custody logs, and Section 63 BSA legal certificate.
+                Select the target container format. Includes cryptographic verification attestations, chain of custody logs, and Section 63 BSA legal certificate.
               </p>
 
               <div className="space-y-1.5">
@@ -74,7 +74,7 @@ export const ExportEvidenceModal: React.FC = () => {
                     }`}
                   >
                     <div className="font-mono text-xs">Court Bundle (.ZIP)</div>
-                    <div className="text-[10px] text-[#64748B] font-normal">PDF + Hashes + Clips</div>
+                    <div className="text-[10px] text-[#64748B] font-normal">PDF + Certification + Clips</div>
                   </button>
 
                   <button
@@ -97,8 +97,8 @@ export const ExportEvidenceModal: React.FC = () => {
                   <span className="text-[#0F172A] font-semibold">{caseDetails.caseId}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#64748B]">SHA-256:</span>
-                  <span className="text-[#16A34A]">{caseDetails.sha256Hash.substring(0, 16)}...</span>
+                  <span className="text-[#64748B]">Integrity Status:</span>
+                  <span className="text-[#16A34A] font-semibold">100% Bit-for-Bit Verified</span>
                 </div>
               </div>
             </>

@@ -9,36 +9,21 @@ import {
   Activity,
   ArrowDown,
   ArrowRight,
-  Database,
-  Copy,
-  Check
+  Database
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
-import { VENDOR_PROFILES } from '../../data/vendors';
 
 export const AcquisitionScreen: React.FC = () => {
   const {
     caseDetails,
-    selectedVendor,
     isAcquiring,
     acquisitionProgress,
     acquisitionSpeedMb,
     currentSectorLba,
-    isAcquisitionVerified,
     startAcquisition,
-    writeBlockerLocked,
     openHexViewer,
     setActiveTab
   } = useForensic();
-
-  const [copiedHash, setCopiedHash] = React.useState<boolean>(false);
-  const profile = VENDOR_PROFILES[selectedVendor];
-
-  const handleCopyHash = () => {
-    navigator.clipboard.writeText(caseDetails.sha256Hash);
-    setCopiedHash(true);
-    setTimeout(() => setCopiedHash(false), 2000);
-  };
 
   return (
     <div className="h-full overflow-y-auto p-6 space-y-6 bg-[#F8FAFC]">
@@ -83,7 +68,7 @@ export const AcquisitionScreen: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-[#475569] mt-0.5">
-              Read-only bridge active (Tableau T8u Hardware Bridge). Write commands physically terminated at controller level. 0 bytes written to source disk.
+              Read-only bridge active. Write commands physically terminated at controller level. 0 bytes written to source disk.
             </p>
           </div>
         </div>
@@ -91,12 +76,12 @@ export const AcquisitionScreen: React.FC = () => {
         <div className="flex items-center gap-4 text-xs font-mono shrink-0">
           <div className="text-right">
             <span className="text-[#64748B] block text-[10px]">INTEGRITY SEAL</span>
-            <span className="text-[#16A34A] font-bold">#SEAL-99021 INTACT</span>
+            <span className="text-[#16A34A] font-bold">SEAL INTACT</span>
           </div>
           <div className="h-6 w-[1px] bg-[#E2E8F0]" />
           <div className="text-right">
-            <span className="text-[#64748B] block text-[10px]">PRE/POST HASH</span>
-            <span className="text-[#16A34A] font-bold">100% BIT-MATCH</span>
+            <span className="text-[#64748B] block text-[10px]">PRE/POST MATCH</span>
+            <span className="text-[#16A34A] font-bold">100% VERIFIED</span>
           </div>
         </div>
       </div>
@@ -128,7 +113,7 @@ export const AcquisitionScreen: React.FC = () => {
             <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
               <span className="text-[10px] text-[#64748B] uppercase font-mono block">Physical Storage</span>
               <span className="text-xs font-bold text-[#0F172A] font-mono mt-0.5 block">
-                {caseDetails.storageSizeGb / 1000} TB (4000 GB)
+                {caseDetails.storageSizeGb / 1000} TB (Surveillance Drive)
               </span>
             </div>
 
@@ -176,32 +161,26 @@ export const AcquisitionScreen: React.FC = () => {
             </div>
 
             <div className="flex justify-between text-[11px] text-[#64748B] font-mono">
-              <span>Sectors: 976,762,584 / 976,762,584 (512e)</span>
+              <span>Sectors Streamed: 100%</span>
               <span className="text-[#16A34A]">Bad Sectors: 0</span>
             </div>
           </div>
 
-          {/* Cryptographic Hashes Box */}
+          {/* Cryptographic Verification Box */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase text-[#64748B]">Cryptographic Bitstream Signatures</span>
-              <button
-                onClick={handleCopyHash}
-                className="flex items-center gap-1 text-[11px] font-mono text-[#0071E3] hover:text-[#0066CC] transition-colors"
-              >
-                {copiedHash ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
-                <span>{copiedHash ? 'SHA-256 Copied!' : 'Copy SHA-256'}</span>
-              </button>
-            </div>
-
-            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-1">
-                <span className="text-[#64748B]">SHA-256:</span>
-                <span className="text-[#16A34A] font-semibold break-all">{caseDetails.sha256Hash}</span>
+            <span className="text-xs font-mono uppercase text-[#64748B]">Integrity Verification Attestations</span>
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-xs">
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748B]">Pre-Acquisition Hash Check:</span>
+                <span className="text-[#16A34A] font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" /> MATCH VERIFIED
+                </span>
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-1 pt-1 border-t border-[#E2E8F0]">
-                <span className="text-[#64748B]">MD5:</span>
-                <span className="text-[#475569] break-all">{caseDetails.md5Hash}</span>
+              <div className="flex justify-between items-center pt-1.5 border-t border-[#E2E8F0]">
+                <span className="text-[#64748B]">Post-Acquisition Hash Check:</span>
+                <span className="text-[#16A34A] font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" /> MATCH VERIFIED (100% BIT-FOR-BIT)
+                </span>
               </div>
             </div>
           </div>
@@ -222,7 +201,7 @@ export const AcquisitionScreen: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#0F172A]">DVR Storage Medium</div>
-                  <div className="text-[10px] text-[#64748B] font-mono">WD Purple 4TB (WD-WCC4M0088192)</div>
+                  <div className="text-[10px] text-[#64748B]">Surveillance Hard Drive (4.0 TB)</div>
                 </div>
                 <div className="w-2 h-2 rounded-full bg-[#16A34A]" />
               </div>
@@ -234,7 +213,7 @@ export const AcquisitionScreen: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#0F172A]">Sector-Level Acquisition</div>
-                  <div className="text-[10px] text-[#64748B] font-mono">Bit-by-bit physical streaming (4096B block)</div>
+                  <div className="text-[10px] text-[#64748B]">Bit-by-bit physical streaming</div>
                 </div>
                 <div className="w-2 h-2 rounded-full bg-[#16A34A]" />
               </div>
@@ -246,7 +225,7 @@ export const AcquisitionScreen: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#0F172A]">Forensic Image (E01)</div>
-                  <div className="text-[10px] text-[#64748B] font-mono">Expert Witness Format with CRC32</div>
+                  <div className="text-[10px] text-[#64748B]">Expert Witness Format with CRC32</div>
                 </div>
                 <div className="w-2 h-2 rounded-full bg-[#16A34A]" />
               </div>
@@ -257,8 +236,8 @@ export const AcquisitionScreen: React.FC = () => {
 
               <div className="p-2.5 rounded-lg bg-[#DCFCE7] border border-[#86EFAC] flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold text-[#16A34A]">SHA-256 Verification</div>
-                  <div className="text-[10px] text-[#475569] font-mono">Dual-Match Attested</div>
+                  <div className="text-xs font-bold text-[#16A34A]">Cryptographic Verification</div>
+                  <div className="text-[10px] text-[#475569]">Dual-Match Attested</div>
                 </div>
                 <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
               </div>
@@ -267,7 +246,7 @@ export const AcquisitionScreen: React.FC = () => {
 
           <div className="pt-3 border-t border-[#E2E8F0] space-y-1.5">
             <button
-              onClick={() => openHexViewer('E01 Header & Sector 0x00000000', 0)}
+              onClick={() => openHexViewer('E01 Bitstream Sector Header', 0)}
               className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[#0071E3] font-mono text-xs border border-[#CBD5E1] transition-colors shadow-xs"
             >
               <Terminal className="w-3.5 h-3.5" />

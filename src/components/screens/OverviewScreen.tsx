@@ -59,7 +59,7 @@ export const OverviewScreen: React.FC = () => {
             </h1>
 
             <p className="text-xs text-[#475569] max-w-2xl leading-relaxed">
-              Multi-vendor forensic analysis initialized for seized <strong className="text-[#0F172A]">{vendorProfile.name}</strong> recording appliance. Read-only hardware acquisition complete with verified SHA-256 bitstream match and automated timestamp normalization.
+              Multi-vendor forensic analysis initialized for seized <strong className="text-[#0F172A]">{vendorProfile.name}</strong> recording appliance. Read-only hardware acquisition complete with verified bitstream match and automated timestamp normalization.
             </p>
           </div>
 
@@ -143,16 +143,16 @@ export const OverviewScreen: React.FC = () => {
         {/* Card 1 */}
         <div className="mac-panel p-4 rounded-xl space-y-2">
           <div className="flex items-center justify-between text-xs text-[#64748B] font-mono">
-            <span>HARDWARE</span>
+            <span>TARGET HARDWARE</span>
             <Cpu className="w-3.5 h-3.5 text-[#0071E3]" />
           </div>
           <div>
             <div className="text-base font-bold text-[#0F172A]">{vendorProfile.name.split(' ')[0]}</div>
-            <div className="text-xs font-mono text-[#475569]">{caseDetails.model}</div>
+            <div className="text-xs text-[#475569]">{vendorProfile.deviceType}</div>
           </div>
           <div className="pt-2 border-t border-[#E2E8F0] flex justify-between text-xs">
-            <span className="text-[#64748B]">Firmware</span>
-            <span className="font-mono text-[#0F172A]">{caseDetails.firmware}</span>
+            <span className="text-[#64748B]">System OS</span>
+            <span className="text-[#0F172A] font-medium">{vendorProfile.firmware}</span>
           </div>
         </div>
 
@@ -164,13 +164,13 @@ export const OverviewScreen: React.FC = () => {
           </div>
           <div>
             <div className="text-base font-bold text-[#16A34A]">VERIFIED MATCH</div>
-            <div className="text-xs font-mono text-[#64748B] truncate" title={caseDetails.sha256Hash}>
-              {caseDetails.sha256Hash.substring(0, 16)}...
+            <div className="text-xs text-[#64748B]">
+              Bit-for-Bit Integrity Authenticated
             </div>
           </div>
           <div className="pt-2 border-t border-[#E2E8F0] flex justify-between text-xs">
             <span className="text-[#64748B]">Write Blocker</span>
-            <span className="font-mono text-[#16A34A] flex items-center gap-1 font-medium">
+            <span className="text-[#16A34A] flex items-center gap-1 font-medium">
               <Lock className="w-3 h-3" /> 0 Bytes Written
             </span>
           </div>
@@ -188,7 +188,7 @@ export const OverviewScreen: React.FC = () => {
           </div>
           <div className="pt-2 border-t border-[#E2E8F0] flex justify-between text-xs">
             <span className="text-[#64748B]">Storage Scanned</span>
-            <span className="font-mono text-[#0F172A]">4000 GB (100%)</span>
+            <span className="text-[#0F172A] font-medium">4.0 TB Complete</span>
           </div>
         </div>
 
@@ -203,8 +203,8 @@ export const OverviewScreen: React.FC = () => {
             <div className="text-xs text-[#7C3AED] font-mono">5-Point Path Correlated</div>
           </div>
           <div className="pt-2 border-t border-[#E2E8F0] flex justify-between text-xs">
-            <span className="text-[#64748B]">Suspect ID</span>
-            <span className="font-mono text-[#0071E3] font-medium">#SUSPECT-01</span>
+            <span className="text-[#64748B]">Suspect Tracking</span>
+            <span className="text-[#0071E3] font-medium">#SUSPECT-01 Tracked</span>
           </div>
         </div>
       </div>
@@ -217,7 +217,7 @@ export const OverviewScreen: React.FC = () => {
             <div className="flex items-center gap-2">
               <Camera className="w-4 h-4 text-[#0071E3]" />
               <h2 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
-                Surveillance Channels (16 Cameras)
+                Surveillance Channels (16 Feeds)
               </h2>
             </div>
             <button
@@ -262,7 +262,7 @@ export const OverviewScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 1 Col: Adaptive Engine & Quick Hex Action */}
+        {/* Right 1 Col: Adaptive Engine */}
         <div className="mac-panel p-5 rounded-xl space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
@@ -275,27 +275,27 @@ export const OverviewScreen: React.FC = () => {
             <div className="space-y-1.5 text-xs">
               <div className="p-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center">
                 <span className="text-[#64748B]">Vendor Sig</span>
-                <span className="text-[#16A34A] font-mono font-semibold">MATCHED (99.8%)</span>
+                <span className="text-[#16A34A] font-semibold">MATCHED (99.8%)</span>
               </div>
               <div className="p-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center">
                 <span className="text-[#64748B]">Filesystem</span>
-                <span className="text-[#0F172A] font-mono font-medium">{vendorProfile.filesystemName}</span>
+                <span className="text-[#0F172A] font-medium">{vendorProfile.filesystemName}</span>
               </div>
               <div className="p-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center">
                 <span className="text-[#64748B]">Stream Wrapper</span>
-                <span className="text-[#0F172A] font-mono truncate max-w-[140px]">{vendorProfile.videoFormat}</span>
+                <span className="text-[#0F172A] truncate max-w-[140px]">{vendorProfile.videoFormat}</span>
               </div>
               <div className="p-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center">
                 <span className="text-[#64748B]">Cluster Extent</span>
-                <span className="text-[#0F172A] font-mono">{vendorProfile.clusterSize}</span>
+                <span className="text-[#0F172A] font-medium">{vendorProfile.clusterSize}</span>
               </div>
             </div>
           </div>
 
           <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5">
             <button
-              onClick={() => openHexViewer('Master Boot Record / HIKFAT Header LBA 0x0', 0)}
-              className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[#0071E3] font-mono text-xs border border-[#CBD5E1] transition-colors"
+              onClick={() => openHexViewer('Surveillance Master Header', 0)}
+              className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[#0071E3] font-mono text-xs border border-[#CBD5E1] transition-colors shadow-xs"
             >
               <Terminal className="w-3.5 h-3.5" />
               <span>Inspect Boot Sector Hex</span>

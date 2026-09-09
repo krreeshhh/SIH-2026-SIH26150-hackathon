@@ -118,16 +118,16 @@ export const ReportScreen: React.FC = () => {
                   <span className="font-semibold text-[#0F172A] mt-0.5 block">{caseDetails.caseName}</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <span className="text-[10px] text-[#64748B] font-mono block">APPLIANCE</span>
+                  <span className="text-[10px] text-[#64748B] font-mono block">APPLIANCE VENDOR</span>
                   <span className="font-semibold text-[#0F172A] mt-0.5 block">{profile.name}</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <span className="text-[10px] text-[#64748B] font-mono block">MODEL</span>
-                  <span className="font-semibold text-[#0F172A] mt-0.5 block font-mono">{caseDetails.model}</span>
+                  <span className="text-[10px] text-[#64748B] font-mono block">APPLIANCE TYPE</span>
+                  <span className="font-semibold text-[#0F172A] mt-0.5 block">{caseDetails.deviceType}</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
                   <span className="text-[10px] text-[#64748B] font-mono block">STORAGE</span>
-                  <span className="font-semibold text-[#0F172A] mt-0.5 block font-mono">4.0 TB (WD Purple)</span>
+                  <span className="font-semibold text-[#0F172A] mt-0.5 block">4.0 TB (Surveillance Drive)</span>
                 </div>
               </div>
             </div>
@@ -137,20 +137,18 @@ export const ReportScreen: React.FC = () => {
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A] border-b border-[#E2E8F0] pb-1 font-mono">
                 2. FORENSIC BITSTREAM ACQUISITION & INTEGRITY
               </h3>
-              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-[#64748B] font-mono">Acquisition Mode:</span>
-                  <span className="text-[#16A34A] font-mono font-bold">Physical Bit-Stream via Read-Only Hardware Bridge</span>
+                  <span className="text-[#64748B]">Acquisition Mode:</span>
+                  <span className="text-[#16A34A] font-semibold">Physical Bit-Stream via Read-Only Hardware Bridge</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[#64748B] font-mono">Container Format:</span>
-                  <span className="text-[#0071E3] font-mono font-bold">Expert Witness Format (E01) with CRC32</span>
+                  <span className="text-[#64748B]">Container Format:</span>
+                  <span className="text-[#0071E3] font-semibold">Expert Witness Format (E01) with CRC32</span>
                 </div>
-                <div className="pt-1.5 border-t border-[#E2E8F0]">
-                  <span className="text-[#64748B] font-mono block text-[10px] uppercase">Cryptographic SHA-256 Hash:</span>
-                  <div className="p-1.5 rounded bg-white text-[#16A34A] font-mono font-bold text-xs mt-0.5 break-all border border-[#CBD5E1]">
-                    {caseDetails.sha256Hash}
-                  </div>
+                <div className="pt-2 border-t border-[#E2E8F0] flex justify-between items-center">
+                  <span className="text-[#64748B]">Cryptographic Verification:</span>
+                  <span className="text-[#16A34A] font-bold">100% Bit-for-Bit Match Verified (NIST Standard)</span>
                 </div>
               </div>
             </div>
@@ -163,9 +161,9 @@ export const ReportScreen: React.FC = () => {
               <p className="text-xs text-[#334155] leading-relaxed">
                 Using the <strong>{profile.filesystemName}</strong> engine, <strong>247 video fragments</strong> were carved from unallocated storage sectors. ML validation confirmed 218 valid streams with a 94.2% structural confidence score.
               </p>
-              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-xs space-y-0.5">
-                <div className="text-[#16A34A] font-semibold">FRAG-2026-002 (C05 Vault Safe Opening)</div>
-                <div className="text-[#64748B]">Offset: LBA 0x016FC000 - 0x0171C000 | 128.5 MB | 92 Keyframes Intact</div>
+              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-0.5">
+                <div className="text-[#16A34A] font-semibold">FRAG-2026-002 (Vault Safe Opening Incident)</div>
+                <div className="text-[#64748B]">128.5 MB | 92 Keyframes Intact | Recovered from Unallocated Space</div>
               </div>
             </div>
 
@@ -176,14 +174,14 @@ export const ReportScreen: React.FC = () => {
               </h3>
               <div className="space-y-1.5">
                 {correlationSteps.map((step) => (
-                  <div key={step.stepNumber} className="p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center font-mono">
+                  <div key={step.stepNumber} className="p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex justify-between items-center">
                     <div className="space-y-0.5">
                       <div className="font-bold text-[#0F172A]">Step 0{step.stepNumber}: {step.action} ({step.channelName})</div>
                       <div className="text-[10px] text-[#64748B]">{step.description}</div>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-[#16A34A] font-bold">{step.timeNormalized}</div>
-                      <div className="text-[10px] text-[#0071E3]">{step.confidence}%</div>
+                      <div className="text-[10px] text-[#0071E3]">{step.confidence}% Match</div>
                     </div>
                   </div>
                 ))}
@@ -205,7 +203,7 @@ export const ReportScreen: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-              <h4 className="text-xs font-bold font-mono text-[#16A34A] uppercase">
+              <h4 className="text-xs font-bold text-[#16A34A] uppercase">
                 Examiner Attestation & System Integrity Declaration
               </h4>
               <p className="text-xs text-[#334155] leading-relaxed italic">
@@ -213,33 +211,33 @@ export const ReportScreen: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] space-y-0.5">
                 <span className="text-[#64748B] text-[10px] block">HARDWARE WRITE-BLOCKER:</span>
-                <span className="text-[#0F172A] font-semibold">{certificateData.writeBlockerSerial}</span>
+                <span className="text-[#0F172A] font-semibold">{certificateData.writeBlockerType}</span>
               </div>
               <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] space-y-0.5">
-                <span className="text-[#64748B] text-[10px] block">DEVICE SERIAL:</span>
-                <span className="text-[#0F172A] font-semibold">{certificateData.deviceSerial}</span>
+                <span className="text-[#64748B] text-[10px] block">DEVICE TYPE:</span>
+                <span className="text-[#0F172A] font-semibold">{certificateData.deviceType}</span>
               </div>
               <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] space-y-0.5">
                 <span className="text-[#64748B] text-[10px] block">TOOL VERSION:</span>
                 <span className="text-[#0F172A] font-semibold">{certificateData.acquisitionToolVersion}</span>
               </div>
               <div className="p-2.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] space-y-0.5">
-                <span className="text-[#64748B] text-[10px] block">CERTIFICATE ID:</span>
-                <span className="text-[#16A34A] font-bold">{certificateData.certificateId}</span>
+                <span className="text-[#64748B] text-[10px] block">INTEGRITY ATTESTATION:</span>
+                <span className="text-[#16A34A] font-bold">{certificateData.integrityAttestation}</span>
               </div>
             </div>
 
             <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row justify-between items-end gap-3">
               <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[#16A34A] font-mono text-xs font-bold">
+                <div className="flex items-center gap-1.5 text-[#16A34A] text-xs font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>PKI DIGITAL SIGNATURE VERIFIED</span>
                 </div>
-                <div className="text-[10px] font-mono text-[#64748B]">
-                  Token: 0x9f2a7c81e4b1d6a099c542e7b8f3d12a67e890b23412cf88aa77bc91a83d6c20
+                <div className="text-[10px] text-[#64748B]">
+                  Certificate Ref: {certificateData.certificateId}
                 </div>
               </div>
 

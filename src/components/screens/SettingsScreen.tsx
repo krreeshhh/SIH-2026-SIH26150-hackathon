@@ -59,7 +59,7 @@ export const SettingsScreen: React.FC = () => {
           <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-[#0F172A]">Physical Read-Only Latch</div>
-              <div className="text-[11px] text-[#64748B]">Tableau T8u Hardware Bridge Serial: T8-8891024</div>
+              <div className="text-[11px] text-[#64748B]">Hardware Level Read-Only Enforced</div>
             </div>
             <button
               onClick={toggleWriteBlocker}
@@ -80,18 +80,18 @@ export const SettingsScreen: React.FC = () => {
             <div className="flex items-center gap-2">
               <Database className="w-4 h-4 text-[#0071E3]" />
               <h2 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
-                Cryptographic Hash Standards
+                Cryptographic Verification Standards
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#0071E3]">FIPS 180-4</span>
+            <span className="text-xs font-mono text-[#0071E3]">NIST Standard</span>
           </div>
 
           <p className="text-xs text-[#475569] leading-relaxed">
-            Configure primary and secondary hash engines for concurrent bitstream computation.
+            Configure primary and secondary integrity engines for concurrent bitstream computation.
           </p>
 
           <div className="space-y-1.5 text-xs font-mono">
-            <label className="text-[#64748B] block text-[10px] uppercase">Primary Algorithm</label>
+            <label className="text-[#64748B] block text-[10px] uppercase">Primary Standard</label>
             <div className="grid grid-cols-3 gap-2">
               {(['sha256', 'sha3', 'blake3'] as const).map((algo) => (
                 <button
@@ -113,7 +113,7 @@ export const SettingsScreen: React.FC = () => {
           </div>
 
           <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
-            <span className="text-xs text-[#0F172A]">Automated Dual Hash (SHA-256 + MD5)</span>
+            <span className="text-xs text-[#0F172A]">Automated Dual-Signature Verification</span>
             <input
               type="checkbox"
               checked={autoVerify}
@@ -168,7 +168,7 @@ export const SettingsScreen: React.FC = () => {
                 type="text"
                 value={caseDetails.investigator}
                 onChange={(e) => updateCaseDetails({ investigator: e.target.value })}
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] font-mono text-xs focus:outline-none focus:border-[#0071E3]"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs focus:outline-none focus:border-[#0071E3]"
               />
             </div>
 
@@ -178,7 +178,7 @@ export const SettingsScreen: React.FC = () => {
                 type="text"
                 value={caseDetails.courtJurisdiction}
                 onChange={(e) => updateCaseDetails({ courtJurisdiction: e.target.value })}
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] font-mono text-xs focus:outline-none focus:border-[#0071E3]"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs focus:outline-none focus:border-[#0071E3]"
               />
             </div>
           </div>

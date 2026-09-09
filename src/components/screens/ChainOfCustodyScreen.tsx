@@ -4,17 +4,14 @@ import {
   CheckCircle2,
   FileCheck,
   ArrowDown,
-  RefreshCw,
-  Copy,
-  Check
+  RefreshCw
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { sound } from '../../utils/sound';
 
 export const ChainOfCustodyScreen: React.FC = () => {
-  const { custodyBlocks, caseDetails, setActiveTab } = useForensic();
+  const { custodyBlocks, setActiveTab } = useForensic();
   const [isVerifyingChain, setIsVerifyingChain] = useState<boolean>(false);
-  const [copiedHash, setCopiedHash] = useState<string | null>(null);
 
   const handleVerifyChain = () => {
     setIsVerifyingChain(true);
@@ -24,12 +21,6 @@ export const ChainOfCustodyScreen: React.FC = () => {
       setIsVerifyingChain(false);
       sound.playVerified();
     }, 600);
-  };
-
-  const copyHash = (hash: string, id: string) => {
-    navigator.clipboard.writeText(hash);
-    setCopiedHash(id);
-    setTimeout(() => setCopiedHash(null), 2000);
   };
 
   return (
@@ -54,7 +45,7 @@ export const ChainOfCustodyScreen: React.FC = () => {
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#16A34A] font-semibold text-xs border border-[#86EFAC] shadow-xs transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isVerifyingChain ? 'animate-spin' : ''}`} />
-            <span>{isVerifyingChain ? 'Validating Tree...' : 'Verify Hash Tree'}</span>
+            <span>{isVerifyingChain ? 'Validating Tree...' : 'Verify Ledger Integrity'}</span>
           </button>
         </div>
       </div>
@@ -75,19 +66,19 @@ export const ChainOfCustodyScreen: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-[#475569] max-w-xl">
-              All 5 lifecycle events are cryptographically hashed in an immutable ledger. 0 modifications detected.
+              All 5 lifecycle events are cryptographically authenticated in an immutable ledger. 0 modifications detected.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-4 text-xs font-mono shrink-0">
           <div className="text-right">
-            <span className="text-[#64748B] block text-[10px]">ROOT HASH</span>
-            <span className="text-[#16A34A] font-bold">{caseDetails.sha256Hash.substring(0, 14)}...</span>
+            <span className="text-[#64748B] block text-[10px]">INTEGRITY STATE</span>
+            <span className="text-[#16A34A] font-bold">100% BIT-FOR-BIT MATCH</span>
           </div>
           <div className="h-6 w-[1px] bg-[#CBD5E1]" />
           <div className="text-right">
-            <span className="text-[#64748B] block text-[10px]">STATE</span>
+            <span className="text-[#64748B] block text-[10px]">CUSTODY STATE</span>
             <span className="text-[#16A34A] font-bold">COURT-SEALED</span>
           </div>
         </div>
@@ -145,20 +136,13 @@ export const ChainOfCustodyScreen: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Cryptographic SHA-256 Box */}
-                  <div className="p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-1">
-                    <div className="flex items-center gap-2 truncate">
-                      <span className="text-[#64748B]">SHA-256:</span>
-                      <span className="text-[#16A34A] font-semibold truncate">{block.sha256}</span>
+                  {/* Verification Banner */}
+                  <div className="p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between text-xs font-mono">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#64748B]">AUTHENTICATION:</span>
+                      <span className="text-[#16A34A] font-semibold">{block.integrityVerification}</span>
                     </div>
-
-                    <button
-                      onClick={() => copyHash(block.sha256, `block-${block.blockIndex}`)}
-                      className="flex items-center gap-1 text-[11px] text-[#0071E3] hover:text-[#0066CC] shrink-0"
-                    >
-                      {copiedHash === `block-${block.blockIndex}` ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedHash === `block-${block.blockIndex}` ? 'Copied' : 'Copy'}</span>
-                    </button>
+                    <span className="text-[#16A34A] font-bold text-[10px] bg-[#DCFCE7] px-2 py-0.5 rounded">VERIFIED</span>
                   </div>
 
                   <p className="text-xs text-[#475569]">{block.notes}</p>

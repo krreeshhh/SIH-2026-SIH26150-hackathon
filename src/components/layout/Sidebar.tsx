@@ -171,13 +171,13 @@ export const Sidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Section: Connected Evidence Hardware & Export Button */}
+      {/* Bottom Section: Connected Evidence Storage & Export */}
       <div className="p-3 border-t border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
         <div className="p-2.5 rounded-lg bg-white border border-[#E2E8F0] space-y-1.5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <HardDrive className="w-3.5 h-3.5 text-[#0071E3]" />
-              <span className="text-xs font-semibold text-[#0F172A]">WD Purple 4TB</span>
+              <span className="text-xs font-semibold text-[#0F172A]">Surveillance Drive</span>
             </div>
             <div className="flex items-center gap-0.5 text-[10px] font-mono text-[#16A34A] bg-[#DCFCE7] px-1.5 py-0.2 rounded font-medium">
               <Lock className="w-2.5 h-2.5" />
@@ -190,8 +190,8 @@ export const Sidebar: React.FC = () => {
           </div>
 
           <div className="text-[10px] text-[#64748B] font-mono flex items-center justify-between">
-            <span>WCC4M0088192</span>
-            <span className="text-[#16A34A] font-medium">SHA-256 OK</span>
+            <span>Storage: 4.0 TB</span>
+            <span className="text-[#16A34A] font-medium">Integrity Verified</span>
           </div>
         </div>
 

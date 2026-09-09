@@ -387,6 +387,18 @@ export class CctvCanvasEngine {
       ctx.fillText(`RAW CLOCK (OFFSET: ${ch.timeDriftSeconds}s)`, 24, h - 16);
     }
 
+    // Bottom-Right: Codec & Integrity Stamp
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+    ctx.beginPath();
+    ctx.roundRect(w - 210, h - 50, 196, 38, 4);
+    ctx.fill();
+
+    ctx.font = '10px "SF Mono", monospace';
+    ctx.fillStyle = '#60A5FA';
+    ctx.fillText(`CODEC: ${ch.codec}`, w - 198, h - 30);
+    ctx.fillStyle = '#4ADE80';
+    ctx.fillText(`STATUS: INTEGRITY VERIFIED`, w - 198, h - 16);
+
     ctx.restore();
   }
 

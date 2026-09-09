@@ -173,7 +173,7 @@ export const ForensicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCaseDetails((prev) => ({
       ...prev,
       vendor,
-      model: profile.defaultModel,
+      deviceType: profile.deviceType,
       firmware: profile.firmware
     }));
   }, []);
@@ -201,7 +201,7 @@ export const ForensicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const openHexViewer = useCallback((title: string, lba: number, hexSnippet?: string) => {
     sound.playClick(1.1);
-    const defaultHex = `00000000: 48 49 4B 56 49 53 49 4F 4E 20 53 54 52 45 41 4D  HIKVISION STREAM\n00000010: 00 00 01 B0 01 00 00 00 00 00 00 00 00 00 00 00  ................\n00000020: 00 00 01 BA 44 00 04 00 04 01 01 03 01 00 00 00  ....D...........\n00000030: 00 00 01 BD 00 24 81 80 05 21 00 01 00 01 80 00  .....$...!!.....\n00000040: 00 00 00 01 67 42 C0 1E D9 00 A0 0B 76 02 20 00  ....gB......v. .\n00000050: 00 03 00 20 00 00 06 50 E0 8D 48 00 00 00 01 68  ... ...P..H....h\n00000060: CE 3C 80 00 00 00 01 65 88 84 00 10 00 00 3C 08  .<.....e......<.\n00000070: E2 45 99 01 FF 84 21 00 AA 11 00 22 44 88 FF 00  .E....!...."D...`;
+    const defaultHex = `00000000: 53 55 52 56 45 49 4C 4C 41 4E 43 45 20 53 54 52  SURVEILLANCE STR\n00000010: 00 00 01 B0 01 00 00 00 00 00 00 00 00 00 00 00  ................\n00000020: 00 00 01 BA 44 00 04 00 04 01 01 03 01 00 00 00  ....D...........\n00000030: 00 00 01 BD 00 24 81 80 05 21 00 01 00 01 80 00  .....$...!!.....\n00000040: 00 00 00 01 67 42 C0 1E D9 00 A0 0B 76 02 20 00  ....gB......v. .\n00000050: 00 03 00 20 00 00 06 50 E0 8D 48 00 00 00 01 68  ... ...P..H....h\n00000060: CE 3C 80 00 00 00 01 65 88 84 00 10 00 00 3C 08  .<.....e......<.\n00000070: E2 45 99 01 FF 84 21 00 AA 11 00 22 44 88 FF 00  .E....!...."D...`;
     setHexViewerSector({
       title,
       lba,
@@ -214,7 +214,6 @@ export const ForensicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setHexViewerSector(null);
   }, []);
 
-  // Live Acquisition Simulation
   const startAcquisition = useCallback(() => {
     if (isAcquiring) return;
     setIsAcquiring(true);
@@ -241,7 +240,6 @@ export const ForensicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }, 280);
   }, [isAcquiring]);
 
-  // Live Deleted Evidence Recovery Simulation
   const startRecoveryScan = useCallback(() => {
     if (isRecovering) return;
     setIsRecovering(true);
@@ -268,7 +266,6 @@ export const ForensicProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setActiveTab(step);
   }, [setActiveTab]);
 
-  // Video clock ticker
   useEffect(() => {
     if (!isPlaying) return;
     const interval = setInterval(() => {

@@ -3,25 +3,15 @@ import {
   Archive,
   Terminal,
   Download,
-  Copy,
-  Check
+  CheckCircle2
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 
 export const EvidenceRegistryScreen: React.FC = () => {
   const {
-    caseDetails,
     openHexViewer,
     setIsExportModalOpen
   } = useForensic();
-
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
-
-  const copyText = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
 
   const evidenceItems = [
     {
@@ -29,36 +19,32 @@ export const EvidenceRegistryScreen: React.FC = () => {
       name: 'Primary Bitstream Image Container',
       type: 'Forensic Image (E01)',
       size: '4000.0 GB',
-      hash: caseDetails.sha256Hash,
-      status: 'VERIFIED',
-      sectors: '0x00000000 - 0x3A386000'
+      verification: 'Bitstream Verified Match',
+      status: 'VERIFIED'
     },
     {
       id: 'EVD-CARVED-STREAMS.TAR',
       name: 'Carved Deleted Surveillance Streams Archive',
       type: 'Recovered Stream Container',
       size: '348.2 MB',
-      hash: '7e1c8841a02938b8c71e89123049b1287e098412c98b21008833441199a0bf21',
-      status: 'VERIFIED',
-      sectors: 'Unallocated Cluster Slices'
+      verification: '247 Streams Carved & Verified',
+      status: 'VERIFIED'
     },
     {
-      id: 'EVD-ANPR-MH02CB8841.JPG',
-      name: 'Extracted ANPR High-Resolution Keyframe',
+      id: 'EVD-ANPR-KEYFRAME.JPG',
+      name: 'Extracted Vehicle High-Resolution Keyframe',
       type: 'Frame Snapshot',
       size: '4.8 MB',
-      hash: '98d30112fa78901234bc5678901234def5678901234567890abcdef123456789',
-      status: 'VERIFIED',
-      sectors: 'LBA 0x0274A000'
+      verification: 'Cryptographic Frame Snapshot Verified',
+      status: 'VERIFIED'
     },
     {
       id: 'EVD-NVR-SYSLOG.BIN',
       name: 'Decoded Hardware Alarm & Kernel Log Stream',
       type: 'System Audit Log',
       size: '12.4 MB',
-      hash: '1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
-      status: 'VERIFIED',
-      sectors: 'LBA 0x00004000'
+      verification: 'System Log Audit Authenticated',
+      status: 'VERIFIED'
     }
   ];
 
@@ -97,7 +83,7 @@ export const EvidenceRegistryScreen: React.FC = () => {
               Seized Artifacts & Image Registry
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#16A34A] font-semibold">All Hashes Attested</span>
+          <span className="text-xs font-mono text-[#16A34A] font-semibold">Integrity Attested</span>
         </div>
 
         <div className="space-y-2">
@@ -128,29 +114,17 @@ export const EvidenceRegistryScreen: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div className="p-1.5 rounded bg-white border border-[#E2E8F0] flex justify-between">
                   <span className="text-[#64748B]">Size:</span>
                   <span className="text-[#0F172A] font-medium">{item.size}</span>
                 </div>
                 <div className="p-1.5 rounded bg-white border border-[#E2E8F0] flex justify-between">
-                  <span className="text-[#64748B]">Sector Scope:</span>
-                  <span className="text-[#0F172A]">{item.sectors}</span>
+                  <span className="text-[#64748B]">Integrity Status:</span>
+                  <span className="text-[#16A34A] font-medium flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> {item.verification}
+                  </span>
                 </div>
-              </div>
-
-              <div className="p-2 rounded bg-white border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-1">
-                <div className="truncate">
-                  <span className="text-[#64748B] mr-2">SHA-256:</span>
-                  <span className="text-[#16A34A] truncate font-medium">{item.hash}</span>
-                </div>
-                <button
-                  onClick={() => copyText(item.hash, item.id)}
-                  className="flex items-center gap-1 text-[11px] text-[#0071E3] hover:text-[#0066CC] shrink-0"
-                >
-                  {copiedId === item.id ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedId === item.id ? 'Copied' : 'Copy'}</span>
-                </button>
               </div>
             </div>
           ))}
