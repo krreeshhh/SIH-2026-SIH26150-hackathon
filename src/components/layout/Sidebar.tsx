@@ -1,14 +1,14 @@
 import React from 'react';
 import {
   LayoutDashboard,
-  Cpu,
   HardDriveDownload,
+  FileCode,
   FileSearch,
   Video,
   GitMerge,
-  Layers,
+  ShieldAlert,
   Archive,
-  ShieldCheck,
+  Binary,
   FileCheck,
   Settings,
   HardDrive,
@@ -17,7 +17,8 @@ import {
   Sparkles,
   Download,
   Volume2,
-  VolumeX
+  VolumeX,
+  Layers
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { ScreenTab } from '../../types/forensics';
@@ -25,6 +26,7 @@ import { ScreenTab } from '../../types/forensics';
 interface NavItem {
   id: ScreenTab;
   label: string;
+  stageNumber?: string;
   icon: React.ComponentType<{ className?: string }>;
   badge?: string;
   badgeColor?: string;
@@ -41,49 +43,131 @@ export const Sidebar: React.FC = () => {
     soundEnabled,
     toggleSound,
     setIsTourModalOpen,
+    setIsFeatureMaturityModalOpen,
     setIsExportModalOpen
   } = useForensic();
 
-  const primaryNavItems: NavItem[] = [
-    { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-    { id: 'devices', label: 'Devices & Vendor', icon: Cpu, badge: 'Hikvision', badgeColor: 'bg-[#F1F5F9] text-[#0284C7]' },
-    { id: 'acquisition', label: 'Acquisition (E01)', icon: HardDriveDownload, badge: 'VERIFIED', badgeColor: 'bg-[#DCFCE7] text-[#16A34A]' },
-    { id: 'recovery', label: 'Deleted Recovery', icon: FileSearch, badge: `${recoveredFragments.length}`, badgeColor: 'bg-[#FEF3C7] text-[#D97706]' },
-    { id: 'video', label: 'Video Analysis', icon: Video, badge: '16 CAM', badgeColor: 'bg-[#F1F5F9] text-[#64748B]' },
-    { id: 'correlation', label: 'Multi-Cam Timeline', icon: GitMerge, badge: '5 Steps', badgeColor: 'bg-[#F5F3FF] text-[#7C3AED]' },
-    { id: 'fusion', label: 'Evidence Fusion', icon: Layers, badge: 'Synced', badgeColor: 'bg-[#F0FDF4] text-[#16A34A]' },
-    { id: 'evidence', label: 'Evidence & Hex', icon: Archive },
-    { id: 'custody', label: 'Chain of Custody', icon: ShieldCheck, badge: 'NIST CFTT', badgeColor: 'bg-[#DCFCE7] text-[#16A34A]' },
-    { id: 'reports', label: 'Forensic Report', icon: FileCheck, badge: 'Sec 63', badgeColor: 'bg-[#F1F5F9] text-[#16A34A]' },
-    { id: 'settings', label: 'Settings & Bridge', icon: Settings }
+  // Arranged strictly in End-to-End pipeline order with clean, easy-to-understand labels
+  const pipelineNavItems: NavItem[] = [
+    {
+      id: 'overview',
+      label: 'Pipeline Overview',
+      icon: LayoutDashboard,
+      badge: 'Dashboard',
+      badgeColor: 'bg-[#EBF5FF] text-[#0071E3]'
+    },
+    {
+      id: 'acquisition',
+      stageNumber: '01',
+      label: 'Drive Ingestion & Queue',
+      icon: HardDriveDownload,
+      badge: 'Step 01',
+      badgeColor: 'bg-[#DCFCE7] text-[#16A34A]'
+    },
+    {
+      id: 'devices',
+      stageNumber: '02',
+      label: 'Brand Detection & Remux',
+      icon: FileCode,
+      badge: 'Step 02',
+      badgeColor: 'bg-[#F1F5F9] text-[#0284C7]'
+    },
+    {
+      id: 'recovery',
+      stageNumber: '03',
+      label: 'AI Timestamp Recovery',
+      icon: FileSearch,
+      badge: 'Step 03',
+      badgeColor: 'bg-[#FEF3C7] text-[#D97706]'
+    },
+    {
+      id: 'correlation',
+      stageNumber: '04',
+      label: 'Person & Vehicle Tracking',
+      icon: GitMerge,
+      badge: 'Step 04',
+      badgeColor: 'bg-[#F5F3FF] text-[#7C3AED]'
+    },
+    {
+      id: 'fusion',
+      stageNumber: '05',
+      label: 'Tamper & Log Alignment',
+      icon: ShieldAlert,
+      badge: 'Step 05',
+      badgeColor: 'bg-[#FEF2F2] text-[#DC2626]'
+    },
+    {
+      id: 'video',
+      stageNumber: '06',
+      label: 'Multi-Camera Video Player',
+      icon: Video,
+      badge: 'Step 06',
+      badgeColor: 'bg-[#F1F5F9] text-[#64748B]'
+    },
+    {
+      id: 'evidence',
+      stageNumber: '07',
+      label: 'Case Evidence Storage',
+      icon: Archive,
+      badge: 'Step 07',
+      badgeColor: 'bg-[#F8FAFC] text-[#475569]'
+    },
+    {
+      id: 'custody',
+      stageNumber: '08',
+      label: 'Tamper-Proof Hash Chain',
+      icon: Binary,
+      badge: 'Step 08',
+      badgeColor: 'bg-[#DCFCE7] text-[#16A34A]'
+    },
+    {
+      id: 'reports',
+      stageNumber: '09',
+      label: 'Court Legal Certificate',
+      icon: FileCheck,
+      badge: 'Step 09',
+      badgeColor: 'bg-[#F1F5F9] text-[#16A34A]'
+    },
+    {
+      id: 'settings',
+      stageNumber: '10',
+      label: 'Offline Air-Gap Settings',
+      icon: Settings,
+      badge: 'Step 10',
+      badgeColor: 'bg-[#F1F5F9] text-[#64748B]'
+    }
   ];
 
   return (
-    <aside className="w-64 border-r border-[#E2E8F0] bg-white flex flex-col justify-between select-none z-20">
+    <aside className="w-64 border-r border-[#E2E8F0] bg-white flex flex-col justify-between select-none z-20 shrink-0">
       {/* Top Header & Brand */}
       <div>
         <div className="p-3.5 border-b border-[#E2E8F0] space-y-2.5">
-          {/* Traffic Lights & Audio/Tour controls */}
+          {/* Traffic Lights & Controls */}
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] border border-[#E0443E]/40" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] border border-[#DEA123]/40" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F] border border-[#1AAB29]/40" />
-            </div>
 
             <div className="flex items-center gap-1">
               <button
                 onClick={toggleSound}
-                title={soundEnabled ? 'Mute' : 'Unmute'}
-                className="p-1 rounded hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A]"
+                title={soundEnabled ? 'Mute Audio Feedback' : 'Unmute Audio Feedback'}
+                className="p-1 rounded hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] cursor-pointer"
               >
                 {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#0071E3]" /> : <VolumeX className="w-3.5 h-3.5" />}
               </button>
 
               <button
+                onClick={() => setIsFeatureMaturityModalOpen(true)}
+                title="Architecture & Feature Maturity Matrix"
+                className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F0FDF4] hover:bg-[#DCFCE7] text-[#16A34A] text-[10px] font-medium border border-[#86EFAC] cursor-pointer"
+              >
+                <Layers className="w-3 h-3" />
+                <span>Architecture</span>
+              </button>
+
+              <button
                 onClick={() => setIsTourModalOpen(true)}
-                title="Demo Tour"
-                className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] text-[10px] font-medium border border-[#DDD6FE]"
+                title="Full Workflow Tour"
+                className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] text-[10px] font-medium border border-[#DDD6FE] cursor-pointer"
               >
                 <Sparkles className="w-3 h-3" />
                 <span>Tour</span>
@@ -94,14 +178,14 @@ export const Sidebar: React.FC = () => {
           {/* Product Brand */}
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-[#0071E3] flex items-center justify-center text-white shadow-xs">
-              <Cpu className="w-3.5 h-3.5" />
+              <FileCode className="w-3.5 h-3.5" />
             </div>
             <div>
               <div className="text-xs font-bold tracking-tight text-[#0F172A]">
-                DVR Forensic Analyzer
+                Forensic Carving Core
               </div>
               <div className="text-[10px] text-[#64748B] font-mono">
-                Multi-Vendor Workstation
+                Multi-Vendor ML Platform
               </div>
             </div>
           </div>
@@ -114,26 +198,26 @@ export const Sidebar: React.FC = () => {
 
             <button
               onClick={toggleWriteBlocker}
-              title="Toggle Write-Blocker"
-              className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold border ${
+              title="Toggle Hardware Write-Blocker"
+              className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer ${
                 writeBlockerLocked
                   ? 'bg-[#DCFCE7] text-[#16A34A] border-[#86EFAC]'
                   : 'bg-[#FEE2E2] text-[#DC2626] border-[#FCA5A5]'
               }`}
             >
               {writeBlockerLocked ? <Lock className="w-2.5 h-2.5" /> : <Unlock className="w-2.5 h-2.5" />}
-              <span>{writeBlockerLocked ? 'READ-ONLY' : 'UNLOCKED'}</span>
+              <span>{writeBlockerLocked ? 'WRITE-BLOCK RO' : 'UNLOCKED'}</span>
             </button>
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <div className="p-2 space-y-0.5 overflow-y-auto max-h-[calc(100vh-250px)]">
+        {/* Navigation Links in End-to-End Pipeline Order */}
+        <div className="p-2 space-y-0.5 overflow-y-auto max-h-[calc(100vh-270px)]">
           <div className="px-2.5 py-1 text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wider font-mono">
-            Navigation
+            End-to-End Pipeline
           </div>
 
-          {primaryNavItems.map((item) => {
+          {pipelineNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
 
@@ -141,24 +225,30 @@ export const Sidebar: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-all ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#F1F5F9] text-[#0071E3] font-semibold shadow-2xs'
                     : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <Icon
-                    className={`w-3.5 h-3.5 ${
-                      isActive ? 'text-[#0071E3]' : 'text-[#64748B]'
-                    }`}
-                  />
-                  <span className="tracking-tight">{item.label}</span>
+                <div className="flex items-center gap-2 truncate">
+                  {item.stageNumber ? (
+                    <span className="text-[10px] font-mono text-[#94A3B8] font-bold shrink-0">
+                      {item.stageNumber}
+                    </span>
+                  ) : (
+                    <Icon
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isActive ? 'text-[#0071E3]' : 'text-[#64748B]'
+                      }`}
+                    />
+                  )}
+                  <span className="tracking-tight truncate">{item.label}</span>
                 </div>
 
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold ${
+                    className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-semibold shrink-0 ${
                       item.badgeColor || 'bg-[#F1F5F9] text-[#64748B]'
                     }`}
                   >
@@ -177,11 +267,11 @@ export const Sidebar: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <HardDrive className="w-3.5 h-3.5 text-[#0071E3]" />
-              <span className="text-xs font-semibold text-[#0F172A]">Surveillance Drive</span>
+              <span className="text-xs font-semibold text-[#0F172A]">Dahua DHAV Disk</span>
             </div>
             <div className="flex items-center gap-0.5 text-[10px] font-mono text-[#16A34A] bg-[#DCFCE7] px-1.5 py-0.2 rounded font-medium">
               <Lock className="w-2.5 h-2.5" />
-              <span>RO</span>
+              <span>LUKS</span>
             </div>
           </div>
 
@@ -190,17 +280,17 @@ export const Sidebar: React.FC = () => {
           </div>
 
           <div className="text-[10px] text-[#64748B] font-mono flex items-center justify-between">
-            <span>Storage: 4.0 TB</span>
-            <span className="text-[#16A34A] font-medium">Integrity Verified</span>
+            <span>4.0 TB Raw Image</span>
+            <span className="text-[#16A34A] font-medium">SHA-256 Chained</span>
           </div>
         </div>
 
         <button
           onClick={() => setIsExportModalOpen(true)}
-          className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white text-xs font-semibold shadow-xs transition-all"
+          className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
-          <span>Export Case Package</span>
+          <span>Export Case Package (S3+Postgres)</span>
         </button>
       </div>
     </aside>

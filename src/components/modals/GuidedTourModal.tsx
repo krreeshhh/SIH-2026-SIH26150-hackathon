@@ -9,7 +9,11 @@ import {
   FileSearch,
   Video,
   GitMerge,
-  FileCheck
+  FileCheck,
+  Binary,
+  ShieldAlert,
+  Server,
+  Settings
 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { ScreenTab } from '../../types/forensics';
@@ -23,52 +27,84 @@ export const GuidedTourModal: React.FC = () => {
 
   const tourSteps = [
     {
-      title: 'Universal Multi-Vendor Surveillance Forensics',
-      subtitle: 'One Unified Platform for Multi-Manufacturer Hardware',
-      icon: Cpu,
-      iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
-      targetTab: 'devices' as ScreenTab,
-      body: 'Surveillance manufacturers (Hikvision, Dahua, CP Plus, Honeywell, Uniview) use proprietary filesystems (HIKFAT, DHFS, CPFS) that standard OS tools cannot parse. Our Adaptive Format Engine automatically probes vendor headers and mounts raw block allocation trees.'
-    },
-    {
-      title: 'Read-Only Bitstream Acquisition (E01)',
-      subtitle: 'Zero Source Modification & Bit-for-Bit Hash Verification',
+      title: '1. Drive Ingestion & Job Queue',
+      subtitle: 'Read-Only Upload · Write-Blocker Protection · Background Queue',
       icon: HardDriveDownload,
       iconColor: 'text-[#16A34A] bg-[#DCFCE7]',
       targetTab: 'acquisition' as ScreenTab,
-      body: 'Operating through an integrated hardware write-blocker bridge, the workstation streams raw sector data into Expert Witness Format (.E01) containers with automated pre and post SHA-256 validation.'
+      body: 'Uploads raw DVR hard drive images (E01 / dc3dd) safely without altering a single byte on the physical drive, powered by background processing queues.'
     },
     {
-      title: 'Unallocated Stream Carving with ML Validation',
-      subtitle: 'Recover Deleted & Overwritten CCTV Video Fragments',
-      icon: FileSearch,
-      iconColor: 'text-[#D97706] bg-[#FEF3C7]',
-      targetTab: 'recovery' as ScreenTab,
-      body: 'When suspects format or delete DVR recordings, our deep carver scans unallocated 4TB sectors to rebuild H.265/H.264 video slices. In this case, 247 deleted clips were recovered (94.2% ML confidence score).'
-    },
-    {
-      title: '4K CCTV Matrix & Investigative AI Vision',
-      subtitle: 'Object Tracking, Suspect Re-ID & Vehicle ANPR',
-      icon: Video,
+      title: '2. Brand Detection & Lossless Remux',
+      subtitle: 'Auto Header Detection · Lossless MP4 Stream Copy · 32 Channels',
+      icon: Cpu,
       iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
-      targetTab: 'video' as ScreenTab,
-      body: 'Investigate 16 simultaneous camera feeds with digital PTZ zoom, infrared night-vision filters, and AI bounding boxes correlating suspects, facial vectors, and vehicle license plates (MH-02-CB-8841).'
+      targetTab: 'devices' as ScreenTab,
+      body: 'Scans the drive for DVR brand signatures (Dahua, Hikvision, CP Plus, Honeywell) and converts proprietary video streams directly into standard playable MP4 files with 0% quality loss.'
     },
     {
-      title: 'Multi-Camera Timeline & Drift Normalization',
-      subtitle: 'Reconstructing the Ground-Truth Spatial Trajectory',
+      title: '3. AI Timestamp Recovery & Carving',
+      subtitle: 'Header + Footer Verification · AI Timestamp Rebuilding',
+      icon: FileSearch,
+      iconColor: 'text-[#7C3AED] bg-[#F5F3FF]',
+      targetTab: 'recovery' as ScreenTab,
+      body: 'Recovers deleted and fragmented video chunks by checking both beginning and end signatures, using machine learning to accurately rebuild missing dates and times.'
+    },
+    {
+      title: '4. Person & Vehicle Cross-Camera Tracking',
+      subtitle: 'AI Person & Vehicle Detection · Clock Drift Correction',
       icon: GitMerge,
       iconColor: 'text-[#7C3AED] bg-[#F5F3FF]',
       targetTab: 'correlation' as ScreenTab,
-      body: 'DVR camera internal clocks often drift out of sync. Our normalization engine computes time offsets to synchronize disparate cameras into one continuous timeline from Entrance (C01) to Vault (C05) to Exit (C07).'
+      body: 'Tracks suspects and vehicles across multiple camera angles, automatically correcting out-of-sync camera clocks so investigators see a unified timeline of events.'
     },
     {
-      title: 'Court Evidence Certification (Sec 63 BSA / Sec 65B)',
-      subtitle: 'Automated Judicial Reporting & Cryptographic Ledger',
+      title: '5. Tamper Detection & System Log Fusion',
+      subtitle: 'Flag Deleted Video · Match Video Gaps with DVR Power Logs',
+      icon: ShieldAlert,
+      iconColor: 'text-[#DC2626] bg-[#FEF2F2]',
+      targetTab: 'fusion' as ScreenTab,
+      body: 'Highlights sudden cuts and missing time spans in video, instantly cross-checking internal DVR system logs to prove if a camera was turned off, disconnected, or manually wiped.'
+    },
+    {
+      title: '6. Multi-Camera Synchronized Player',
+      subtitle: '4K Multi-Angle Playback · AI Bounding Boxes · Night-Vision',
+      icon: Video,
+      iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
+      targetTab: 'video' as ScreenTab,
+      body: 'Plays all camera angles in exact real-time sync with AI detection boxes, sub-second scrubbing, frame-by-frame controls, and infrared night-vision enhancements.'
+    },
+    {
+      title: '7. Case Evidence Storage & Catalog',
+      subtitle: 'Secure Video Vault (S3) · Searchable Metadata Database',
+      icon: Server,
+      iconColor: 'text-[#0071E3] bg-[#EBF5FF]',
+      targetTab: 'evidence' as ScreenTab,
+      body: 'Stores all recovered clips in a secure video vault, indexing every suspect detection, timestamp, and camera channel into a searchable database.'
+    },
+    {
+      title: '8. Tamper-Proof SHA-256 Hash Chain',
+      subtitle: 'Digital Fingerprint Chain · Mathematical Proof of Authenticity',
+      icon: Binary,
+      iconColor: 'text-[#16A34A] bg-[#DCFCE7]',
+      targetTab: 'custody' as ScreenTab,
+      body: 'Creates an unbroken mathematical chain of digital fingerprints (SHA-256) for every video chunk from physical extraction to court presentation, proving zero tampering.'
+    },
+    {
+      title: '9. Courtroom Legal Certificate',
+      subtitle: 'Section 63(4) Bharatiya Sakshya Adhiniyam (BSA, 2023)',
       icon: FileCheck,
       iconColor: 'text-[#16A34A] bg-[#DCFCE7]',
       targetTab: 'reports' as ScreenTab,
-      body: 'Generates forensic examination reports alongside statutory Section 63 BSA (Bharatiya Sakshya Adhiniyam 2023) and Section 65B electronic evidence certificates anchored in a 5-block cryptographic ledger.'
+      body: 'Generates ready-to-print statutory electronic evidence certificates compliant with Section 63(4) BSA (2023), complete with hash verification tables and technical audit logs.'
+    },
+    {
+      title: '10. Offline Air-Gapped Security',
+      subtitle: '100% Offline · Encrypted Storage · Hardware Write-Blocker',
+      icon: Settings,
+      iconColor: 'text-[#64748B] bg-[#F1F5F9]',
+      targetTab: 'settings' as ScreenTab,
+      body: 'Operates in a completely isolated offline environment with encrypted disk storage and hardware write-blocker verification to prevent any unauthorized network access.'
     }
   ];
 
@@ -78,7 +114,9 @@ export const GuidedTourModal: React.FC = () => {
   const handleNext = () => {
     sound.playClick(1.1);
     if (currentStepIndex < tourSteps.length - 1) {
-      setCurrentStepIndex(currentStepIndex + 1);
+      const nextIdx = currentStepIndex + 1;
+      setCurrentStepIndex(nextIdx);
+      setActiveTab(tourSteps[nextIdx].targetTab);
     } else {
       setIsTourModalOpen(false);
     }
@@ -87,7 +125,9 @@ export const GuidedTourModal: React.FC = () => {
   const handlePrev = () => {
     sound.playClick(0.9);
     if (currentStepIndex > 0) {
-      setCurrentStepIndex(currentStepIndex - 1);
+      const prevIdx = currentStepIndex - 1;
+      setCurrentStepIndex(prevIdx);
+      setActiveTab(tourSteps[prevIdx].targetTab);
     }
   };
 
@@ -106,14 +146,14 @@ export const GuidedTourModal: React.FC = () => {
             <Sparkles className="w-4 h-4 text-[#7C3AED]" />
             <div>
               <h3 className="text-xs font-bold text-[#0F172A] font-mono uppercase tracking-wider">
-                Product Tour · Step {currentStepIndex + 1} of {tourSteps.length}
+                Full Workflow Tour · Step {currentStepIndex + 1} of {tourSteps.length}
               </h3>
             </div>
           </div>
 
           <button
             onClick={() => setIsTourModalOpen(false)}
-            className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]"
+            className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -142,13 +182,13 @@ export const GuidedTourModal: React.FC = () => {
 
           <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div className="text-[11px] font-mono text-[#64748B]">
-              Screen: <strong className="text-[#0F172A]">{currentStep.targetTab.toUpperCase()}</strong>
+              Jump to module: <strong className="text-[#0F172A]">{currentStep.targetTab.toUpperCase()}</strong>
             </div>
             <button
               onClick={handleJumpToScreen}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-white hover:bg-[#F1F5F9] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors shadow-xs"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-white hover:bg-[#F1F5F9] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors shadow-xs cursor-pointer"
             >
-              <span>Go to Screen</span>
+              <span>Inspect Screen</span>
               <ArrowRight className="w-3 h-3" />
             </button>
           </div>
@@ -157,11 +197,14 @@ export const GuidedTourModal: React.FC = () => {
         {/* Modal Footer */}
         <div className="h-13 border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 flex items-center justify-between">
           <div className="flex items-center gap-1">
-            {tourSteps.map((_, idx) => (
+            {tourSteps.map((s, idx) => (
               <button
                 key={idx}
-                onClick={() => setCurrentStepIndex(idx)}
-                className={`h-1.5 rounded-full transition-all ${
+                onClick={() => {
+                  setCurrentStepIndex(idx);
+                  setActiveTab(s.targetTab);
+                }}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
                   currentStepIndex === idx ? 'w-5 bg-[#0071E3]' : 'w-1.5 bg-[#CBD5E1]'
                 }`}
               />
@@ -172,7 +215,7 @@ export const GuidedTourModal: React.FC = () => {
             {currentStepIndex > 0 && (
               <button
                 onClick={handlePrev}
-                className="flex items-center gap-1 px-2.5 py-1 rounded text-xs text-[#64748B] hover:text-[#0F172A] font-medium"
+                className="flex items-center gap-1 px-2.5 py-1 rounded text-xs text-[#64748B] hover:text-[#0F172A] font-medium cursor-pointer"
               >
                 <ArrowLeft className="w-3 h-3" />
                 <span>Previous</span>
@@ -181,7 +224,7 @@ export const GuidedTourModal: React.FC = () => {
 
             <button
               onClick={handleNext}
-              className="flex items-center gap-1 px-4 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white font-semibold text-xs shadow-xs transition-all"
+              className="flex items-center gap-1 px-4 py-1.5 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white font-semibold text-xs shadow-xs transition-all cursor-pointer"
             >
               <span>{currentStepIndex === tourSteps.length - 1 ? 'Finish Tour' : 'Next Step'}</span>
               <ArrowRight className="w-3.5 h-3.5" />

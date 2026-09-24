@@ -22,8 +22,8 @@ export const TopBar: React.FC = () => {
     toggleSound,
     setActiveTab,
     setIsTourModalOpen,
-    setIsExportModalOpen,
-    isAcquisitionVerified
+    setIsFeatureMaturityModalOpen,
+    setIsExportModalOpen
   } = useForensic();
 
   return (
@@ -46,7 +46,7 @@ export const TopBar: React.FC = () => {
           </div>
           <div className="flex flex-col">
             <span className="text-xs font-semibold tracking-tight text-[#0F172A]">
-              DVR Forensic Analyzer
+              Forensic Carving Core & ML Platform
             </span>
             <span className="text-[10px] text-[#64748B] font-mono tracking-tight -mt-0.5">
               Multi-Vendor Surveillance Workstation
@@ -65,7 +65,7 @@ export const TopBar: React.FC = () => {
         {/* Forensic Mode Status */}
         <div className="hidden lg:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#DCFCE7] border border-[#86EFAC] text-[11px] font-mono text-[#16A34A]">
           <div className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-          <span className="font-medium">READ-ONLY VERIFIED</span>
+          <span className="font-medium">READ-ONLY DUAL-SIG VERIFIED</span>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ export const TopBar: React.FC = () => {
         <button
           onClick={toggleWriteBlocker}
           title={writeBlockerLocked ? 'Hardware Write-Blocker ENGAGED (Read-Only)' : 'Hardware Write-Blocker DISENGAGED (Warning)'}
-          className={`flex items-center gap-1 px-2 py-1 rounded-md text-xs font-mono transition-all ${
+          className={`flex items-center gap-1 px-2 py-1 rounded-md text-xs font-mono transition-all cursor-pointer ${
             writeBlockerLocked
               ? 'bg-[#DCFCE7] text-[#16A34A] border border-[#86EFAC]'
               : 'bg-[#FEE2E2] text-[#DC2626] border border-[#FCA5A5]'
@@ -89,36 +89,45 @@ export const TopBar: React.FC = () => {
         <button
           onClick={toggleSound}
           title={soundEnabled ? 'Mute Haptic Feedback' : 'Unmute Haptic Audio'}
-          className="p-1.5 rounded-md hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] border border-transparent hover:border-[#E2E8F0] transition-colors"
+          className="p-1.5 rounded-md hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] border border-transparent hover:border-[#E2E8F0] transition-colors cursor-pointer"
         >
           {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#0071E3]" /> : <VolumeX className="w-3.5 h-3.5" />}
+        </button>
+
+        {/* Feature Maturity Button */}
+        <button
+          onClick={() => setIsFeatureMaturityModalOpen(true)}
+          className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#F0FDF4] hover:bg-[#DCFCE7] text-[#16A34A] border border-[#86EFAC] text-xs font-medium transition-all cursor-pointer"
+        >
+          <ShieldCheck className="w-3.5 h-3.5" />
+          <span>Architecture</span>
         </button>
 
         {/* Hackathon Guided Tour Button */}
         <button
           onClick={() => setIsTourModalOpen(true)}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] border border-[#DDD6FE] text-xs font-medium transition-all"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] border border-[#DDD6FE] text-xs font-medium transition-all cursor-pointer"
         >
           <Sparkles className="w-3 h-3" />
-          <span>Demo Tour</span>
+          <span>Workflow Tour</span>
         </button>
 
         {/* Quick Report Link */}
         <button
           onClick={() => setActiveTab('reports')}
-          className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-[#F8FAFC] text-[#334155] hover:text-[#0F172A] border border-[#CBD5E1] text-xs font-medium transition-colors"
+          className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-[#F8FAFC] text-[#334155] hover:text-[#0F172A] border border-[#CBD5E1] text-xs font-medium transition-colors cursor-pointer"
         >
           <FileText className="w-3 h-3 text-[#0071E3]" />
-          <span>Sec 63 Cert</span>
+          <span>BSA Sec 63(4)</span>
         </button>
 
         {/* Export Case Package */}
         <button
           onClick={() => setIsExportModalOpen(true)}
-          className="flex items-center gap-1 px-3 py-1 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white text-xs font-semibold shadow-xs transition-all"
+          className="flex items-center gap-1 px-3 py-1 rounded-md bg-[#0071E3] hover:bg-[#0066CC] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
         >
           <Download className="w-3 h-3" />
-          <span className="hidden md:inline">Export Evidence</span>
+          <span className="hidden md:inline">Export Package</span>
         </button>
       </div>
     </header>

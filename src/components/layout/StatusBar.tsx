@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Activity, Database, Cpu, Terminal } from 'lucide-react';
+import { ShieldCheck, Activity, Database, Cpu, Terminal, Binary, Sparkles } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { VENDOR_PROFILES } from '../../data/vendors';
 
@@ -8,7 +8,8 @@ export const StatusBar: React.FC = () => {
     selectedVendor,
     acquisitionSpeedMb,
     writeBlockerLocked,
-    openHexViewer
+    openHexViewer,
+    queueMetrics
   } = useForensic();
 
   const profile = VENDOR_PROFILES[selectedVendor];
@@ -26,32 +27,39 @@ export const StatusBar: React.FC = () => {
 
         <div className="flex items-center gap-1.5">
           <Cpu className="w-3.5 h-3.5 text-[#0071E3]" />
-          <span>ENGINE: <span className="text-[#0F172A] font-medium">{profile.filesystemName}</span></span>
+          <span>MAGIC: <span className="text-[#0F172A] font-medium">{profile.magicBytesHex.split(' ')[0]}</span></span>
         </div>
 
         <div className="h-3 w-[1px] bg-[#E2E8F0] hidden lg:block" />
 
         <div className="hidden lg:flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
+          <span>ML: <span className="text-[#7C3AED] font-medium">XGBoost + BiLSTM (ONNX)</span></span>
+        </div>
+
+        <div className="h-3 w-[1px] bg-[#E2E8F0] hidden xl:block" />
+
+        <div className="hidden xl:flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-[#0284C7]" />
-          <span>I/O BUS: <span className="text-[#0F172A] font-medium">{acquisitionSpeedMb.toFixed(1)} MB/s</span></span>
+          <span>CELERY: <span className="text-[#0F172A] font-medium">{queueMetrics.activeWorkers} Workers ({queueMetrics.throughputMbps} MB/s)</span></span>
         </div>
       </div>
 
       {/* Right items */}
       <div className="flex items-center gap-3">
         <button
-          onClick={() => openHexViewer('Raw Sector LBA Table', 8192)}
+          onClick={() => openHexViewer('Raw Sector LBA Table', 8192, undefined, profile.dualSignatureHeader, profile.dualSignatureFooter)}
           className="flex items-center gap-1 text-[#475569] hover:text-[#0071E3] transition-colors cursor-pointer"
         >
           <Terminal className="w-3 h-3" />
-          <span>HEX INSPECTOR</span>
+          <span>HEX DUMP</span>
         </button>
 
         <div className="h-3 w-[1px] bg-[#E2E8F0]" />
 
         <div className="flex items-center gap-1.5">
-          <Database className="w-3.5 h-3.5 text-[#16A34A]" />
-          <span>INTEGRITY: <span className="text-[#16A34A] font-semibold">VERIFIED BIT-FOR-BIT [MATCH]</span></span>
+          <Binary className="w-3.5 h-3.5 text-[#16A34A]" />
+          <span>SHA-256 HASH CHAIN: <span className="text-[#16A34A] font-semibold">VALIDATED (SEC 63(4) BSA)</span></span>
         </div>
       </div>
     </footer>

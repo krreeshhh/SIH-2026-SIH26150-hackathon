@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Terminal, Copy, Check } from 'lucide-react';
+import { X, Terminal, Copy, Check, CheckCircle2 } from 'lucide-react';
 import { useForensic } from '../../context/ForensicContext';
 import { sound } from '../../utils/sound';
 
@@ -34,7 +34,7 @@ export const HexViewerModal: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-white hover:bg-[#F8FAFC] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-white hover:bg-[#F8FAFC] text-[#0071E3] text-xs font-mono border border-[#CBD5E1] transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -42,12 +42,30 @@ export const HexViewerModal: React.FC = () => {
 
             <button
               onClick={closeHexViewer}
-              className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] transition-colors"
+              className="p-1 rounded hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
+
+        {/* Dual-Signature Boundary Badges */}
+        {(hexViewerSector.highlightHeader || hexViewerSector.highlightFooter) && (
+          <div className="px-4 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+            {hexViewerSector.highlightHeader && (
+              <div className="flex items-center gap-1 text-[#0071E3] bg-[#EBF5FF] px-2 py-0.5 rounded border border-[#BFDBFE]">
+                <CheckCircle2 className="w-3 h-3" />
+                <span>Header Signature: {hexViewerSector.highlightHeader}</span>
+              </div>
+            )}
+            {hexViewerSector.highlightFooter && (
+              <div className="flex items-center gap-1 text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
+                <CheckCircle2 className="w-3 h-3" />
+                <span>Footer Signature: {hexViewerSector.highlightFooter}</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Hex Inspector Content */}
         <div className="p-4 bg-white overflow-y-auto flex-1 font-mono text-xs">
@@ -55,10 +73,10 @@ export const HexViewerModal: React.FC = () => {
             {hexViewerSector.hexSnippet}
           </pre>
 
-          <div className="mt-2.5 p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between text-[10px] text-[#64748B]">
-            <span>Encoding: UTF-8 / Raw Little Endian</span>
-            <span>Block Size: 512 Bytes</span>
-            <span className="text-[#0071E3]">Header Magic: HIKVISION STREAM DETECTED</span>
+          <div className="mt-2.5 p-2 rounded bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between text-[10px] text-[#64748B] font-mono">
+            <span>Encoding: Raw Little-Endian / Bitstream Bytes</span>
+            <span>Block Size: 512 Bytes / Extent Boundary</span>
+            <span className="text-[#16A34A] font-semibold">Dual-Signature Confirmed (No Re-encoding)</span>
           </div>
         </div>
 
@@ -66,7 +84,7 @@ export const HexViewerModal: React.FC = () => {
         <div className="h-10 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 flex items-center justify-end">
           <button
             onClick={closeHexViewer}
-            className="px-3 py-1 rounded bg-white hover:bg-[#F1F5F9] text-[#0F172A] text-xs font-mono font-medium border border-[#CBD5E1] transition-colors"
+            className="px-3 py-1 rounded bg-white hover:bg-[#F1F5F9] text-[#0F172A] text-xs font-mono font-medium border border-[#CBD5E1] transition-colors cursor-pointer"
           >
             Close
           </button>

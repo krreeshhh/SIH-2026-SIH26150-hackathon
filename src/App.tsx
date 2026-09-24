@@ -16,6 +16,7 @@ import { SettingsScreen } from './components/screens/SettingsScreen';
 import { HexViewerModal } from './components/modals/HexViewerModal';
 import { ExportEvidenceModal } from './components/modals/ExportEvidenceModal';
 import { GuidedTourModal } from './components/modals/GuidedTourModal';
+import { FeatureMaturityModal } from './components/modals/FeatureMaturityModal';
 
 const ForensicMainContent: React.FC = () => {
   const { activeTab } = useForensic();
@@ -51,6 +52,7 @@ export const App: React.FC = () => {
         <HexViewerModal />
         <ExportEvidenceModal />
         <GuidedTourModal />
+        <FeatureMaturityModal />
       </div>
     </ForensicProvider>
   );
